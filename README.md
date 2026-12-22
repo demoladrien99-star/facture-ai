@@ -36,3 +36,21 @@ npx remotion render Showreel out/preview.mp4 --props='{"motionBlur":false}'   # 
 ```
 
 Sound effects in `public/showreel/sfx/el-*.wav` were generated with ElevenLabs (text-to-sound).
+
+## motionmaxxing (agent skill)
+
+`.claude/skills/motionmaxxing/` is [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing)
+(Apache-2.0, upstream commit `8c8ec0f`, `docs/media` demo videos left out). It directs and builds
+HTML + GSAP motion films and checks the render with scripted gates. Ask Claude with `/motionmaxxing …`.
+
+```bash
+export CHROME_PATH=$PWD/tools/chrome-no-sandbox.sh      # Chrome as root in the container needs --no-sandbox
+S=.claude/skills/motionmaxxing
+bash $S/scripts/providers.sh                            # what is available (chrome, ffmpeg, keys)
+node $S/scripts/render.mjs film/index.html film/final.mp4
+python3 $S/scripts/look.py film/final.mp4 --out film/look   # gates G0/G2/G3 + contact sheet
+node $S/scripts/lint.mjs film/index.html                 # gate G5 (page chrome)
+```
+
+Its `voice.py` wants `ELEVENLABS_API_KEY`; without it, voice and SFX can still come from the ElevenLabs connector.
+To update: re-clone upstream and copy it over this folder.
