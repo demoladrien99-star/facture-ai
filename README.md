@@ -21,3 +21,18 @@ npm run lint     # eslint + tsc
   headless shell under `/opt/pw-browsers`.
 
 The older HyperFrames TikTok project lives in `videos/humain-10-10/`.
+
+## Showreel (15 s, 1920×1080, 60 fps)
+
+`src/showreel/` — a motion-design showreel on a 120 BPM grid (1 beat = 30 frames):
+intro dive-through, kinetic type (6 treatments), shape morphing with a live easing
+graph, a noise-driven 3D grid with odometer counters, a flow field, and an outro.
+Global HUD, film grain and cut flashes are overlays. All motion is a pure function of the frame.
+
+```bash
+tools/build-showreel-audio.sh        # synth bed + ElevenLabs SFX → public/showreel/music.wav
+npx remotion render Showreel out/showreel.mp4 --crf=14              # with camera motion blur (6 samples)
+npx remotion render Showreel out/preview.mp4 --props='{"motionBlur":false}'   # ~6× faster
+```
+
+Sound effects in `public/showreel/sfx/el-*.wav` were generated with ElevenLabs (text-to-sound).
