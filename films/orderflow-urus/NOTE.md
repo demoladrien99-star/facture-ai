@@ -1,6 +1,6 @@
 # NOTE — Orderflow « Tu veux un Urus dans 2 ans ? » (motionmaxxing)
 
-**Deliverables:** `final.mp4` (1080x1920, 30 fps, 43.3 s, H.264 + AAC), `index.html` (editable source, seek-safe runtime), `tools-mix.py` (sound mix), `STORYBOARD.md`.
+**Deliverables:** `final.mp4` (1080x1920, 30 fps, 44.3 s, H.264 + AAC), `index.html` (editable source, seek-safe runtime), `tools-mix.py` (sound mix), `STORYBOARD.md`.
 Copy for posting: `renders/orderflow-urus.mp4` at the repo root.
 
 ## The idea
@@ -22,7 +22,7 @@ The whole film lives in the underground car park from the photo. The car's light
 - **Voice text:** exactly as supplied by the user. "U russe" sent to ElevenLabs, "Urus" on screen.
 - **AMF source** (on screen, as requested): AMF study (July 2014) of 14,799 active retail clients, 2009-2012, Forex/CFD/binary options: 89 % losing.
 - **Illustrative (invented for teaching):** the footprint ladder (EUR/USD-style prices 1.0842-1.0849, volumes, totals 941/733, delta +208, all consistent with each other); the trade journal (3 entries, no profit amounts); the €€€ price tag; « *parole de vendeur ». No promised gain anywhere.
-- **Sound:** voice "Hugo – Punchy French Creator" (ElevenLabs eleven_v4); 6 ElevenLabs SFX (engine, impact, whoosh, glass, tag, click) placed on picture events (`events.json`); car-park room tone at −38 dB (filtered brown noise). **No music.**
+- **Sound:** voice **"Bass – Warm, Deep Storytelling"** (ElevenLabs eleven_v4, v2 on request: deeper, less "ad"; v1 was "Hugo – Punchy French Creator", kept in `audio/vo-hugo.mp3`); 6 ElevenLabs SFX (engine, impact, whoosh, glass, tag, click) placed on picture events (`events.json`); car-park room tone at −38 dB (filtered brown noise). **No music.**
 
 ## Constraints met
 Black and white only (grey for depth), black ground in every scene. Buyers = solid white blocks; sellers = black, white outline, 45° hatching. Anton for display, Archivo Black for subtitles. Word-by-word subtitles (the current word is white, the previous ones settle grey) at y 1318-1408. Text kept in x 60-900, y ≥ 310 (top band left empty for the user's on-screen mentions; nothing on the right edge; nothing under y 1410). No on-screen disclaimers.
@@ -40,3 +40,7 @@ Black and white only (grey for depth), black ground in every scene. Buyers = sol
 
 ## What I would still improve
 A camera push onto one ladder row to make the numbers more readable; hatching on the closed doors (sellers) for an even clearer reveal; a real shutter blur (`--shutter 180`, ~4x render time).
+
+## v2: deep voice (Bass)
+The edit was cut on the first voice. Rather than re-placing every beat by hand, `index.html` applies a **time map** (`TMAP`, piecewise-linear over the 145 word onsets of the old and new voice, arrays in `captions.js`): every `F(t)` and every original frame number `R(f)` is moved onto the new voice; captions use the new timestamps directly (`Fv`); `tools-mix.py` moves the SFX with the same map.
+Gates v2 (`look.py` on `final.mp4`): **G0 PASS** (44.33 s = expected, audio present) · **G2 PASS** · **G3 PASS** (end hold 0.30 s, final shot 1.23 s = 3 %). Audio −14.9 LUFS, true peak −1.5 dBFS, silent tail 0.56 s (FLAG, voice ends at 43.5 s). `lint.mjs`: **G5 PASS**.

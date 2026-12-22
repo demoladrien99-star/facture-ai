@@ -233,9 +233,16 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 <script src="./runtime/motion.js"></script>
 <script>
 /* SEEK CONTRACT: every frame is a pure function of t. Static DOM is built first, then everything moves through M.* only. */
-const FPS = 30, DUR = 43.3;
+const FPS = 30;
+/* Time map: the edit was cut on the first voice; TMAP_OLD -> TMAP_NEW (word onsets, captions.js) re-times every beat onto the current voice. */
+const TMAP = s => { const A = TMAP_OLD, B = TMAP_NEW; if (s <= A[0]) return s;
+  for (let i = 1; i < A.length; i++) if (s <= A[i]) return B[i - 1] + (s - A[i - 1]) * (B[i] - B[i - 1]) / Math.max(1e-6, A[i] - A[i - 1]);
+  return s - A[A.length - 1] + B[B.length - 1]; };
+const DUR = Math.round(TMAP(43.3) * FPS) / FPS;
 const M = window.__M = Motion.film({ fps: FPS, duration: DUR, width: 1080, height: 1920, clock: 'smooth' });
-const F = s => Math.round(s * FPS);
+const F = s => Math.round(TMAP(s) * FPS);          // a time on the ORIGINAL cut -> frame on the current voice
+const R = f => Math.round(TMAP(f / FPS) * FPS);    // an original frame number -> current frame
+const Fv = s => Math.round(s * FPS);               // a time already on the current voice (captions)
 const $ = s => document.querySelector(s);
 const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; return e; };
 
@@ -321,7 +328,7 @@ CAPS.forEach((g, gi) => {
 });
 
 /* ---------------- timeline ---------------- */
-const CUT = { s2: 79, s3: 162, s4: 329, s5: 493, s6: 724, s7: 937, s8: 1112 };
+const CUT = { s2: R(79), s3: R(162), s4: R(329), s5: R(493), s6: R(724), s7: R(937), s8: R(1112) };
 ['#s2', '#s3', '#s4', '#s5', '#s6', '#s7', '#s8'].forEach(s => M.hide(s, 0));
 M.cut(CUT.s2, { hide: ['#s1'], show: ['#s2'], label: 'glare -> poster' });
 M.cut(CUT.s3, { hide: ['#s2'], show: ['#s3'], label: 'whip -> people' });
@@ -333,15 +340,15 @@ M.cut(CUT.s8, { hide: ['#s7'], show: ['#s8'], label: 'garage again' });
 
 /* captions: a group appears with its first word, each word lands 1 f before it is heard (white), then settles grey */
 CAPS.forEach((g, gi) => {
-  const on = Math.max(0, F(g[0][1]) - 1);
-  const next = gi + 1 < CAPS.length ? Math.max(0, F(CAPS[gi + 1][0][1]) - 1) : F(DUR);
-  const off = Math.min(next, F(g[g.length - 1][2]) + 14);
+  const on = Math.max(0, Fv(g[0][1]) - 1);
+  const next = gi + 1 < CAPS.length ? Math.max(0, Fv(CAPS[gi + 1][0][1]) - 1) : Math.round(DUR * FPS);
+  const off = Math.min(next, Fv(g[g.length - 1][2]) + 14);
   M.show('#cg' + gi, on, Math.max(off, on + 6));
   g.forEach((w, wi) => {
-    const a = Math.max(0, F(w[1]) - 1), id = `#cw${gi}_${wi}`;
+    const a = Math.max(0, Fv(w[1]) - 1), id = `#cw${gi}_${wi}`;
     M.show(id, a);
     M.kf(id, 'y', [[a, 16], [a + 5, 0, 'softLand']]);
-    const nxt = wi + 1 < g.length ? Math.max(a + 2, F(g[wi + 1][1]) - 1) : null;
+    const nxt = wi + 1 < g.length ? Math.max(a + 2, Fv(g[wi + 1][1]) - 1) : null;
     if (nxt) M.kf(id, 'opacity', [[a, 1], [nxt, 1], [nxt, .5]]);
   });
 });
@@ -352,16 +359,16 @@ M.kf('#hl1L', 'opacity', [[0, .4], [2, 1, 'cruise']]); M.kf('#hl1R', 'opacity', 
 M.snap('#t1b', { at: 0, from: { scale: 3.4 }, to: { scale: 1 }, firstFrameShare: .7, tail: 10, origin: '50% 60%' });
 M.enter('#t1a', { at: 0, frames: 10, ease: 'softLand', from: { y: -40 } });
 M.enter('#t1c', { at: F(0.93) - 1, frames: 12, ease: 'snapSettle', from: { scale: 1.6, y: 30 }, smear: { axis: 'y', px: 26, frames: 3 } });
-M.camera('#g1cam', [[0, { scale: 1 }], [79, { scale: 1.32 }]], { origin: '480px 980px', ease: 'cruise' });
+M.camera('#g1cam', [[0, { scale: 1 }], [R(79), { scale: 1.32 }]], { origin: '480px 980px', ease: 'cruise' });
 M.kf('#suv1', 'y', [[0, 30], [50, 0, 'softLand']]);
 // "Alors écoute ça": push into the left headlight until its glare is the next white surface
-M.camera('#cam1', [[F(1.65), { scale: 1 }], [79, { scale: 5.5 }, 'gentleIn']], { origin: '280px 1026px' });
+M.camera('#cam1', [[F(1.65), { scale: 1 }], [R(79), { scale: 5.5 }, 'gentleIn']], { origin: '280px 1026px' });
 M.kf('#t1a', 'opacity', [[F(1.9), 1], [F(2.3), 0]]); M.kf('#t1b', 'opacity', [[F(2.0), 1], [F(2.45), 0]]); M.kf('#t1c', 'opacity', [[F(1.95), 1], [F(2.35), 0]]);
 M.mark(0, 'show', 'headlights on');
 
 /* ===== S2 POSTER 79-162 ===== */
-M.enter('#poster', { at: 79, frames: 14, ease: 'snapSettle', from: { scale: 1.7, rotation: 0, blur: 10 }, to: { rotation: -3 } });
-M.drift('#cam2', { prop: 'scale', from: 1, to: 1.05, start: 79, end: 150 });
+M.enter('#poster', { at: R(79), frames: 14, ease: 'snapSettle', from: { scale: 1.7, rotation: 0, blur: 10 }, to: { rotation: -3 } });
+M.drift('#cam2', { prop: 'scale', from: 1, to: 1.05, start: R(79), end: R(150) });
 M.enter('#garanti', { at: F(3.28) - 1, frames: 7, ease: 'crashIn', from: { scale: 1.7 } });
 // price tag drops on "vendre", swings once (the film's one spring)
 M.show('#tag', F(4.5) - 4);
@@ -369,15 +376,15 @@ M.kf('#tag', 'y', [[F(4.5) - 4, -700], [F(4.5) + 2, 0, 'crashIn']]);
 M.kf('#tag', 'rotation', [[F(4.5) - 4, -40], [F(4.5) + 2, 16, 'cruise'], [F(4.5) + 10, -9, 'softInOut'], [F(4.5) + 18, 4, 'softInOut'], [F(4.5) + 26, 0, 'softInOut']]);
 M.mark(F(4.5) + 2, 'press', 'tag lands');
 // "truc." -> whip down
-M.whip('#cam2', { at: 150, dy: -1700, frames: 12, smearPx: 60 });
+M.whip('#cam2', { at: R(150), dy: -1700, frames: 12, smearPx: 60 });
 
 /* ===== S3 AMF 162-329 ===== */
-M.enter('#cam3', { at: 162, frames: 10, ease: 'softLand', from: { y: 600 }, smear: { axis: 'y', px: 50, frames: 3 } });
+M.enter('#cam3', { at: R(162), frames: 10, ease: 'softLand', from: { y: 600 }, smear: { axis: 'y', px: 50, frames: 3 } });
 M.words('#t3forex', { at: F(5.8) - 1, mech: 'pop', gaps: [F(6.36) - F(5.8)], frames: 9 });
 M.hide('#t3forex', F(7.1) - 1);
 M.show('#t3n', F(7.1) - 1);
 M.snap('#t3n', { at: F(7.1) - 1, from: { scale: 2.2 }, to: { scale: 1 }, tail: 12 });
-M.cascade(figs, { at: 168, gaps: 2, fn: (e, f) => M.enter(e, { at: f, frames: 10, ease: 'softLand', from: { y: -120 } }) });
+M.cascade(figs, { at: R(168), gaps: 2, fn: (e, f) => M.enter(e, { at: f, frames: 10, ease: 'softLand', from: { y: -120 } }) });
 // "ont perdu": 9 fall over and go grey, one stays white
 let fi = 0;
 figs.forEach((e, i) => {
@@ -390,13 +397,13 @@ M.mark(F(8.64), 'show', '9 fall');
 M.show('#src', F(9.7) - 1);
 M.enter('#src', { at: F(9.7) - 1, frames: 10, ease: 'softLand', from: { y: 24 } });
 // push onto the survivor: its body becomes the candle
-M.camera('#cam3', [[F(10.2), { scale: 1 }], [329, { scale: 2.6 }, 'gentleIn']], { origin: '480px 1060px' });
+M.camera('#cam3', [[F(10.2), { scale: 1 }], [R(329), { scale: 2.6 }, 'gentleIn']], { origin: '480px 1060px' });
 
 /* ===== S4 CANDLE 329-493 ===== */
-M.kf('#chart4', 'x', [[329, 260], [F(12.8), 0, 'softLand']]);
-M.cascade(C4.map((c, i) => '#c4_' + i), { at: 329, gaps: 2, fn: (e, f) => M.enter(e, { at: f, frames: 9, ease: 'softLand', from: { y: 70 } }) });
+M.kf('#chart4', 'x', [[R(329), 260], [F(12.8), 0, 'softLand']]);
+M.cascade(C4.map((c, i) => '#c4_' + i), { at: R(329), gaps: 2, fn: (e, f) => M.enter(e, { at: f, frames: 9, ease: 'softLand', from: { y: 70 } }) });
 // "une bougie": dive onto the white candle (centre 480, 838)
-M.camera('#cam4', [[F(12.9), { scale: 1 }], [F(13.35), { scale: 3.2 }, 'whip'], [493, { scale: 3.35 }, 'cruise']], { origin: '480px 838px' });
+M.camera('#cam4', [[F(12.9), { scale: 1 }], [F(13.35), { scale: 3.2 }, 'whip'], [R(493), { scale: 3.35 }, 'cruise']], { origin: '480px 838px' });
 // "où le prix est allé": a dot walks open -> low -> high -> close
 M.show('#dot4', F(13.5));
 M.kf('#dot4', 'x', [[F(13.5), 480]]);
@@ -406,18 +413,18 @@ M.enter('#t4ou', { at: F(14.12) - 1, frames: 8, ease: 'crashIn', from: { scale: 
 M.hide('#t4ou', F(15.3));
 M.kf('#c4_4', 'opacity', [[F(15.3), 1], [F(15.5), .28]]);
 M.enter('#t4qui', { at: F(15.44) - 1, frames: 12, ease: 'snapSettle', from: { scale: 2.6, blur: 8 } });
-M.kf('#t4qui', 'scale', [[F(15.44) + 11, 1], [493, 1.06]], { ease: 'cruise' });
+M.kf('#t4qui', 'scale', [[F(15.44) + 11, 1], [R(493), 1.06]], { ease: 'cruise' });
 
 /* ===== S5 FOOTPRINT 493-724: the candle opens like a car door ===== */
 // candle body (224x560 centred on 480,838 at the cut) widens into the ladder frame (760x592 at 100,510)
-M.kf('#candle5', 'scaleX', [[493, .309], [F(17.5), .309], [F(17.85), 1, 'whip']]);
-M.kf('#candle5', 'scaleY', [[493, .99], [F(17.5), .99], [F(17.85), 1, 'whip']]);
-M.kf('#candle5', 'y', [[493, 34], [F(17.5), 34], [F(17.85), 0, 'whip']]);
-M.kf('#wick5t', 'top', [[493, 376], [F(17.85), 380, 'whip']], { fmt: v => v + 'px' });
-M.kf('#wick5t', 'height', [[493, 173], [F(17.85), 130, 'whip']], { fmt: v => v + 'px' });
-M.kf(['#wick5t', '#wick5b'], 'scaleX', [[493, 1], [F(17.85), .3, 'whip']]);
-M.kf('#wick5b', 'top', [[493, 1131], [F(17.85), 1102, 'whip']], { fmt: v => v + 'px' });
-M.kf('#wick5b', 'height', [[493, 149], [F(17.85), 120, 'whip']], { fmt: v => v + 'px' });
+M.kf('#candle5', 'scaleX', [[R(493), .309], [F(17.5), .309], [F(17.85), 1, 'whip']]);
+M.kf('#candle5', 'scaleY', [[R(493), .99], [F(17.5), .99], [F(17.85), 1, 'whip']]);
+M.kf('#candle5', 'y', [[R(493), 34], [F(17.5), 34], [F(17.85), 0, 'whip']]);
+M.kf('#wick5t', 'top', [[R(493), 376], [F(17.85), 380, 'whip']], { fmt: v => v + 'px' });
+M.kf('#wick5t', 'height', [[R(493), 173], [F(17.85), 130, 'whip']], { fmt: v => v + 'px' });
+M.kf(['#wick5t', '#wick5b'], 'scaleX', [[R(493), 1], [F(17.85), .3, 'whip']]);
+M.kf('#wick5b', 'top', [[R(493), 1131], [F(17.85), 1102, 'whip']], { fmt: v => v + 'px' });
+M.kf('#wick5b', 'height', [[R(493), 149], [F(17.85), 120, 'whip']], { fmt: v => v + 'px' });
 M.hide('#wick5t', F(17.95)); M.hide('#wick5b', F(17.95));
 M.words('#t5of', { at: F(16.47), mech: 'shrink', frames: 12 });
 const OPEN = F(17.92) - 1;
@@ -442,10 +449,10 @@ M.hide('#t5eq', F(23.52) - 1);
 M.hide('#t5d', 0);
 M.show('#t5d', F(23.52) - 1);
 M.snap('#t5d', { at: F(23.52) - 1, from: { scale: 2.2 }, to: { scale: 1 }, tail: 12 });
-M.drift('#cam5', { prop: 'scale', from: 1, to: 1.04, start: F(18.6), end: 724 });
+M.drift('#cam5', { prop: 'scale', from: 1, to: 1.04, start: F(18.6), end: R(724) });
 
 /* ===== S6 ABSORPTION 724-937 ===== */
-M.enter('#cam6', { at: 724, frames: 9, ease: 'softLand', from: { y: -260 }, smear: { axis: 'y', px: 40, frames: 3 } });
+M.enter('#cam6', { at: R(724), frames: 9, ease: 'softLand', from: { y: -260 }, smear: { axis: 'y', px: 40, frames: 3 } });
 const HITS = [F(25.28) - 1, F(26.16) - 1, F(26.5)];
 const SINK = F(28.8) - 1;
 HITS.forEach((h, i) => {
@@ -457,12 +464,12 @@ HITS.forEach((h, i) => {
 });
 BLK.forEach((_, i) => M.hide('#blk' + i, 0));
 // shakes on hits (one track on the camera)
-const shakeY = [[724 + 9, 0]];
+const shakeY = [[R(724) + 9, 0]];
 HITS.forEach(h => shakeY.push([h, 0], [h + 1, 22, 'cruise'], [h + 3, -12, 'cruise'], [h + 5, 6, 'cruise'], [h + 8, 0, 'softLand']));
 const t6abs = F(30.48) - 1;
 shakeY.push([t6abs, 0], [t6abs + 1, 26, 'cruise'], [t6abs + 3, -14, 'cruise'], [t6abs + 6, 0, 'softLand']);
-M.kf('#pline', 'y', [[724, 0], ...HITS.flatMap(h => [[h, 0], [h + 2, 12, 'cruise'], [h + 7, 0, 'softLand']])]);
-M.kf('#wall', 'y', [[724, 0], ...HITS.flatMap(h => [[h, 0], [h + 2, 10, 'cruise'], [h + 7, 0, 'softLand']])]);
+M.kf('#pline', 'y', [[R(724), 0], ...HITS.flatMap(h => [[h, 0], [h + 2, 12, 'cruise'], [h + 7, 0, 'softLand']])]);
+M.kf('#wall', 'y', [[R(724), 0], ...HITS.flatMap(h => [[h, 0], [h + 2, 10, 'cruise'], [h + 7, 0, 'softLand']])]);
 const cam6s = M.wrap('#cam6');
 M.kf(cam6s, 'y', shakeY);
 M.hide('#t6tap', 0); M.show('#t6tap', HITS[0]); M.snap('#t6tap', { at: HITS[0], from: { scale: 1.8 }, to: { scale: 1 }, tail: 10 });
@@ -473,7 +480,7 @@ M.hide('#t6b', 0);
 M.words('#t6a', { at: F(27.04) - 1, mech: 'rise', gaps: [4], frames: 9 });
 M.show('#t6b', F(27.52) - 1);
 M.snap('#t6b', { at: F(27.52) - 1, from: { scale: 1.9 }, to: { scale: 1 }, tail: 12 });
-M.kf('#ptag', 'opacity', [[724, 0], [F(27.5), 0], [F(27.5), 1]]);
+M.kf('#ptag', 'opacity', [[R(724), 0], [F(27.5), 0], [F(27.5), 1]]);
 // "quelqu'un encaisse tout": blocks sink into the wall, the wall thickens
 M.kf('#wall', 'height', [[SINK, 54], [SINK + 14, 170, 'softLand']], { fmt: v => v + 'px' });
 M.kf('#ptag', 'y', [[SINK, 0], [SINK + 14, 116, 'softLand']]);
@@ -482,10 +489,10 @@ M.exit('#t6b', { at: F(29.65), frames: 7, ease: 'accelExit', to: { y: -60 }, hid
 // "absorption": full-width hit
 M.hide('#t6abs', 0); M.show('#t6abs', t6abs);
 M.snap('#t6abs', { at: t6abs, from: { scale: 2.8 }, to: { scale: 1 }, firstFrameShare: .62, tail: 14 });
-M.kf('#t6abs', 'scale', [[t6abs + 16, 1], [937, 1.05]], { ease: 'cruise' });
+M.kf('#t6abs', 'scale', [[t6abs + 16, 1], [R(937), 1.05]], { ease: 'cruise' });
 
 /* ===== S7 937-1112 ===== */
-M.enter('#ballG', { at: 937, frames: 12, ease: 'softLand', from: { scale: 1.35, y: 40 } });
+M.enter('#ballG', { at: R(937), frames: 12, ease: 'softLand', from: { scale: 1.35, y: 40 } });
 M.hide('#strike7', 0); M.show('#strike7', F(31.92) - 2);
 M.kf('#strike7', 'scaleX', [[F(31.92) - 2, .05], [F(31.92) + 3, 1, 'whip']]);
 M.mark(F(31.92) - 2, 'snap', 'ball barred');
@@ -507,11 +514,11 @@ M.exit('#demoG', { at: F(35.6), frames: 8, ease: 'accelExit', to: { y: -900 }, h
 M.exit('#t7zero', { at: F(35.6), frames: 8, ease: 'accelExit', to: { y: -900 }, hide: true });
 M.enter('#journal', { at: F(35.75), frames: 11, ease: 'softLand', from: { y: 1100 }, smear: { axis: 'y', px: 40, frames: 3 } });
 ['#j1', '#j2', '#j3', '#j4'].forEach((j, i) => { const a = F(36.08) + i * 6; M.hide(j, 0); M.show(j, a); M.kf(j, 'x', [[a, -40], [a + 8, 0, 'softLand']]); });
-M.drift('#journal', { prop: 'scale', from: 1, to: 1.04, start: F(36.2), end: 1112 });
+M.drift('#journal', { prop: 'scale', from: 1, to: 1.04, start: F(36.2), end: R(1112) });
 
 /* ===== S8 1112-1299 ===== */
-M.camera('#g8cam', [[1112, { scale: 1.25 }], [1180, { scale: 1 }, 'glide']], { origin: '480px 980px' });
-M.kf('#tail8', 'opacity', [[1112, .6], [1115, 1, 'cruise']]);
+M.camera('#g8cam', [[R(1112), { scale: 1.25 }], [R(1180), { scale: 1 }, 'glide']], { origin: '480px 980px' });
+M.kf('#tail8', 'opacity', [[R(1112), .6], [R(1115), 1, 'cruise']]);
 M.hide('#t8g', 0); M.show('#t8g', F(38.48) - 2);
 M.snap('#t8g', { at: F(38.48) - 2, from: { scale: 2.6 }, to: { scale: 1 }, tail: 12 });
 M.hide('#strike8', 0); M.show('#strike8', F(38.95));
@@ -531,7 +538,7 @@ const PRESS = F(42.1);
 M.cursor('#hand', { keys: [[PRESS - 22, 1000, 1500, 3, -20], [PRESS - 10, 650, 880, 1.4, -8], [PRESS - 4, 600, 800, 1, 0]], ease: 'glide' });
 M.press('#hand', '#sub', { at: PRESS, cursorDepth: .82, targetDepth: .9, lag: 1, frames: 3, release: true });
 M.show('#subOn', PRESS + 2);
-M.drift('#cam8', { prop: 'scale', from: 1, to: .96, start: PRESS, end: 1299 });
+M.drift('#cam8', { prop: 'scale', from: 1, to: .96, start: PRESS, end: R(1299) });
 
 window.__ready = Motion.loaded().then(() => { if (/selftest/.test(location.search)) Motion.selfTest(M, { samples: 24 }); });
 </script>
