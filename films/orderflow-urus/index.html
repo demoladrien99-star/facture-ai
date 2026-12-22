@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Orderflow — Tu veux un Urus dans 2 ans ?</title>
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+/* Noir et blanc uniquement. BLANC = lumière / acheteurs. Noir à contour blanc + hachures = vendeurs. Gris = profondeur. */
+@font-face { font-family: "Anton"; src: url(./fonts/anton-latin-400-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Archivo Black"; src: url(./fonts/archivo-black-latin-400-normal.woff2) format("woff2"); font-display: block; }
+:root { --w: #fff; --g1: #8c8c8c; --g2: #4a4a4a; --g3: #1c1c1c; --k: #000;
+  --hatch: repeating-linear-gradient(45deg, #fff 0 4px, transparent 4px 17px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#main { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #fff; font-family: "Archivo Black", sans-serif; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.cam { position: absolute; inset: 0; }
+.A { font-family: "Anton", sans-serif; line-height: 1; text-transform: uppercase; white-space: pre; letter-spacing: .005em; }
+.abs { position: absolute; }
+.ctr { position: absolute; left: 60px; width: 840px; text-align: center; }        /* TikTok safe column: x 60-900, centre 480 */
+.sell { background: #000 var(--hatch); border: 5px solid #fff; }
+.buy { background: #fff; }
+/* light that lives in the world: one soft source per scene, grain comes from the render */
+.glow { position: absolute; border-radius: 50%; pointer-events: none; }
+
+/* captions (word by word) */
+#caps { position: absolute; left: 60px; top: 1318px; width: 840px; height: 90px; z-index: 50; }
+.cg { position: absolute; left: 0; top: 0; width: 840px; text-align: center; font-size: 54px; line-height: 80px; white-space: nowrap; }
+.cw { display: inline-block; margin: 0 .13em; color: #fff; text-shadow: 0 4px 0 #000, 0 0 18px #000; }
+
+/* ---------- S1 garage + headlights ---------- */
+#g1cam, #g8cam { position: absolute; inset: 0; }
+.lamp { position: absolute; background: #fff; border-radius: 2px; }
+.beam { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(255,255,255,.55) 35%, rgba(255,255,255,0) 100%); }
+#suv1 { position: absolute; left: 110px; top: 900px; width: 740px; height: 380px; }
+#hl1L, #hl1R { position: absolute; top: 1018px; width: 150px; height: 16px; background: #fff; border-radius: 8px; box-shadow: 0 0 30px 8px #fff; }
+
+/* ---------- S2 poster ---------- */
+#poster { position: absolute; left: 150px; top: 352px; width: 660px; height: 880px; background: #fff; color: #000; transform-origin: 50% 50%; }
+#tag { position: absolute; left: 520px; top: 300px; width: 250px; height: 150px; transform-origin: 20px 75px; }
+
+/* ---------- S3 people ---------- */
+.fig { position: absolute; width: 104px; height: 210px; transform-origin: 50% 100%; }
+#src { position: absolute; left: 110px; top: 1170px; width: 740px; text-align: center; font-size: 25px; line-height: 34px; color: #b0b0b0; }
+
+/* ---------- S4 chart ---------- */
+.cdl { position: absolute; }
+.cdl i { position: absolute; left: 50%; width: 6px; margin-left: -3px; background: currentColor; }
+.cdl b { position: absolute; left: 0; width: 100%; background: currentColor; }
+
+/* ---------- S5 footprint ---------- */
+#doors { position: absolute; left: 100px; top: 510px; width: 760px; height: 592px; perspective: 1500px; }
+#doorL, #doorR { position: absolute; top: 0; width: 380px; height: 592px; background: #fff; }
+#doorL { left: 0; transform-origin: 0% 50%; } #doorR { left: 380px; transform-origin: 100% 50%; }
+.row { position: absolute; left: 100px; width: 760px; height: 74px; }
+.row .px { position: absolute; left: 338px; width: 84px; top: 0; height: 74px; line-height: 74px; text-align: center; font-size: 22px; color: #9a9a9a; }
+.row .bs, .row .bb { position: absolute; top: 6px; height: 62px; }
+.row .ns, .row .nb { position: absolute; top: 6px; height: 62px; line-height: 62px; font-size: 38px; }
+.row .ln { position: absolute; left: 0; right: 0; top: 73px; height: 1px; background: #2a2a2a; }
+
+/* ---------- S6 absorption ---------- */
+#wall { position: absolute; left: 100px; top: 1000px; width: 760px; height: 54px; background: #fff; color: #000; text-align: center; font-size: 26px; line-height: 54px; }
+#pit { position: absolute; left: 100px; top: 300px; width: 760px; height: 700px; overflow: hidden; }
+.blk { position: absolute; width: 170px; height: 170px; }
+#pline { position: absolute; left: 60px; top: 998px; width: 840px; height: 0; border-top: 4px dashed #fff; }
+
+/* ---------- S7 ---------- */
+#ball { position: absolute; left: 270px; top: 520px; width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #fff 0 4%, #d9d9d9 9%, #6d6d6d 38%, #1d1d1d 70%, #000 100%); box-shadow: 0 0 0 3px #fff, 0 0 90px rgba(255,255,255,.18); }
+#stand { position: absolute; left: 330px; top: 905px; width: 300px; height: 90px; background: #fff; clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.strike { position: absolute; height: 30px; background: #fff; box-shadow: 0 0 0 9px #000; transform-origin: 0% 50%; }
+#pill { position: absolute; left: 190px; top: 680px; width: 580px; height: 200px; border-radius: 100px; border: 8px solid #fff; background: #000; }
+#pillOn { position: absolute; inset: -8px; border-radius: 100px; background: #fff; }
+#knob { position: absolute; left: 14px; top: 14px; width: 156px; height: 156px; border-radius: 50%; background: #fff; }
+#journal { position: absolute; left: 100px; top: 470px; width: 760px; height: 700px; background: #fff; color: #000; }
+.jl { position: absolute; left: 40px; width: 680px; height: 124px; border-bottom: 3px solid #000; font-size: 38px; line-height: 46px; padding-top: 18px; }
+.jl em { font-style: normal; font-family: "Anton"; font-size: 46px; margin-right: 16px; }
+.jl small { display: block; font-size: 28px; color: #1a1a1a; font-family: "Archivo Black"; }
+
+/* ---------- S8 ---------- */
+#tail8 { position: absolute; left: 330px; top: 1012px; width: 300px; height: 10px; background: #fff; border-radius: 5px; box-shadow: 0 0 22px 6px #fff, 0 0 60px 20px rgba(255,255,255,.35); }
+#sub { position: absolute; left: 150px; top: 690px; width: 660px; height: 170px; border-radius: 85px; background: #fff; color: #000; }
+#subOn { position: absolute; inset: 0; border-radius: 85px; background: #000; border: 6px solid #fff; color: #fff; }
+#hand { position: absolute; left: 0; top: 0; width: 120px; height: 150px; overflow: visible; z-index: 30; }
+</style>
+</head>
+<body>
+<div id="main">
+
+<!-- =========== S1 HOOK  f0-79  "Tu veux un Urus dans 2 ans ? Alors écoute ça." =========== -->
+<section id="s1" class="scene"><div id="cam1" class="cam">
+  <div id="g1cam"></div>
+  <svg id="suv1" viewBox="0 0 740 380">
+    <!-- generic SUV, front: no brand graphics, plain slit lamps -->
+    <path d="M70 300 L70 205 Q78 160 130 140 L190 70 Q205 50 240 48 L500 48 Q535 50 550 70 L610 140 Q662 160 670 205 L670 300 Z" fill="#0b0b0b" stroke="#5a5a5a" stroke-width="3"/>
+    <path d="M205 80 L535 80 L585 140 L155 140 Z" fill="#000" stroke="#333" stroke-width="3"/>
+    <path d="M250 200 L490 200 L470 262 L270 262 Z" fill="#050505" stroke="#2e2e2e" stroke-width="3"/>
+    <rect x="70" y="300" width="96" height="62" rx="10" fill="#050505" stroke="#2a2a2a" stroke-width="3"/>
+    <rect x="574" y="300" width="96" height="62" rx="10" fill="#050505" stroke="#2a2a2a" stroke-width="3"/>
+    <path d="M70 300 L670 300" stroke="#3a3a3a" stroke-width="3"/>
+  </svg>
+  <div id="hl1L" style="left:205px"></div><div id="hl1R" style="left:605px"></div>
+  <div id="beams1">
+    <div class="beam" style="left:-60px;top:820px;width:600px;height:420px"></div>
+    <div class="beam" style="left:420px;top:820px;width:600px;height:420px"></div>
+  </div>
+  <div id="t1a" class="ctr" style="top:318px;font-size:64px;line-height:72px">TU VEUX UN</div>
+  <div id="t1b" class="ctr A" style="top:420px;font-size:320px">URUS</div>
+  <div id="t1c" class="ctr A" style="top:745px;font-size:118px">DANS 2 ANS ?</div>
+</div></section>
+
+<!-- =========== S2 POSTER  f79-162  "Celui qui te le promet, il veut surtout te vendre un truc." =========== -->
+<section id="s2" class="scene"><div id="cam2" class="cam">
+  <div class="glow" style="left:-300px;top:200px;width:1680px;height:1300px;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,0))"></div>
+  <div id="poster">
+    <div class="A" style="position:absolute;left:0;width:660px;top:46px;text-align:center;font-size:190px">URUS</div>
+    <div class="A" style="position:absolute;left:0;width:660px;top:240px;text-align:center;font-size:104px">EN 2 ANS</div>
+    <svg style="position:absolute;left:70px;top:380px" width="520" height="190" viewBox="0 0 520 190">
+      <!-- generic coupé-SUV, side -->
+      <path d="M20 140 L22 110 Q26 92 60 86 L150 76 L220 34 Q236 26 262 26 L360 28 Q392 30 412 46 L452 80 Q496 86 502 108 L504 140 Z" fill="#000"/>
+      <path d="M232 44 L300 40 L300 78 L176 80 Z M314 40 L362 42 Q382 44 396 58 L414 78 L314 78 Z" fill="#fff"/>
+      <circle cx="120" cy="142" r="38" fill="#000" stroke="#fff" stroke-width="8"/><circle cx="404" cy="142" r="38" fill="#000" stroke="#fff" stroke-width="8"/>
+      <circle cx="120" cy="142" r="12" fill="#fff"/><circle cx="404" cy="142" r="12" fill="#fff"/>
+    </svg>
+    <div id="garanti" class="A" style="position:absolute;left:0;width:660px;top:600px;text-align:center;font-size:150px">GARANTI*</div>
+    <div style="position:absolute;left:0;width:660px;top:800px;text-align:center;font-size:20px;color:#666">*parole de vendeur</div>
+  </div>
+  <div id="tag">
+    <svg width="250" height="150" viewBox="0 0 250 150" style="position:absolute;left:0;top:0">
+      <path d="M60 4 L244 4 L244 146 L60 146 L4 75 Z" fill="#000" stroke="#fff" stroke-width="6"/>
+      <circle cx="44" cy="75" r="12" fill="#fff"/>
+    </svg>
+    <div class="A" style="position:absolute;left:60px;width:184px;top:28px;text-align:center;font-size:96px;color:#fff">€€€</div>
+  </div>
+</div></section>
+
+<!-- =========== S3 AMF  f162-329 =========== -->
+<section id="s3" class="scene"><div id="cam3" class="cam">
+  <div class="glow" style="left:-200px;top:500px;width:1480px;height:1000px;background:radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0))"></div>
+  <div id="t3forex" class="ctr A" style="top:330px;font-size:150px">FOREX · CFD</div>
+  <div id="t3n" class="ctr A" style="top:315px;font-size:200px">9 SUR 10</div>
+  <div id="figs"></div>
+  <div id="src">Étude AMF 2009-2012 : 89 % des clients actifs<br>Forex et CFD perdants</div>
+</div></section>
+
+<!-- =========== S4 CANDLE  f329-493 =========== -->
+<section id="s4" class="scene"><div id="cam4" class="cam">
+  <div id="chart4" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div id="dot4" class="abs" style="left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:#000;border:9px solid #fff;z-index:5"></div>
+</div>
+  <div id="t4ou" class="ctr A" style="top:925px;font-size:150px;color:#000">OÙ</div>
+  <div id="t4qui" class="ctr A" style="top:420px;font-size:400px;text-shadow:0 0 0 #000, 0 12px 40px #000">QUI ?</div>
+</section>
+
+<!-- =========== S5 FOOTPRINT  f493-724  (hero) =========== -->
+<section id="s5" class="scene"><div id="cam5" class="cam">
+  <div class="glow" style="left:-240px;top:300px;width:1560px;height:1100px;background:radial-gradient(closest-side,rgba(255,255,255,.10),rgba(255,255,255,0))"></div>
+  <div id="t5of" class="ctr A" style="top:308px;font-size:150px">ORDERFLOW</div>
+  <div id="t5d" class="ctr A" style="top:316px;font-size:132px">DELTA +208</div>
+  <div id="lblS" class="abs" style="left:100px;top:462px;font-size:30px">VENDEURS</div>
+  <div id="lblB" class="abs" style="left:660px;top:462px;width:200px;text-align:right;font-size:30px">ACHETEURS</div>
+  <div id="rows" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:480px 806px"></div>
+  <div id="wick5t" class="abs" style="left:470px;width:20px;background:#fff"></div>
+  <div id="wick5b" class="abs" style="left:470px;width:20px;background:#fff"></div>
+  <div id="candle5" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:480px 806px"><div id="doors"><div id="doorL"></div><div id="doorR"></div></div></div>
+  <div id="t5eq" class="ctr A" style="top:318px;font-size:128px">941 − 733</div>
+</div></section>
+
+<!-- =========== S6 ABSORPTION  f724-937 =========== -->
+<section id="s6" class="scene"><div id="cam6" class="cam">
+  <div class="glow" style="left:-200px;top:700px;width:1480px;height:700px;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,0))"></div>
+  <div id="pit"></div>
+  <div id="pline"></div>
+  <div id="wall">ACHETEURS</div>
+  <div id="ptag" class="abs" style="left:100px;top:1068px;font-size:28px;color:#bbb">PRIX ▲ IL NE PASSE PAS</div>
+  <div id="t6tap" class="ctr A" style="top:330px;font-size:170px">ILS TAPENT</div>
+  <div id="t6enc" class="ctr A" style="top:500px;font-size:130px">ENCORE.</div>
+  <div id="t6a" class="ctr A" style="top:330px;font-size:110px">LE PRIX</div>
+  <div id="t6b" class="ctr A" style="top:440px;font-size:170px">BOUGE PLUS</div>
+  <div id="t6abs" class="ctr A" style="top:520px;font-size:186px;z-index:5">ABSORPTION</div>
+</div></section>
+
+<!-- =========== S7 COMPÉTENCE / DÉMO / JOURNAL  f937-1112 =========== -->
+<section id="s7" class="scene"><div id="cam7" class="cam">
+  <div class="glow" style="left:-200px;top:300px;width:1480px;height:1100px;background:radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0))"></div>
+  <div id="ballG" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="stand"></div><div id="ball"></div>
+    <div id="strike7" class="strike" style="left:150px;top:720px;width:680px;transform:rotate(-38deg)"></div>
+  </div>
+  <div id="t7c" class="ctr A" style="top:560px;font-size:176px">COMPÉTENCE</div>
+  <div id="t7zero" class="ctr A" style="top:330px;font-size:250px">0 €</div>
+  <div id="demoG" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="lblReel" class="abs" style="left:190px;top:905px;width:250px;text-align:center;font-size:44px">RÉEL</div>
+    <div id="lblDemo" class="abs" style="left:520px;top:905px;width:250px;text-align:center;font-size:44px">DÉMO</div>
+    <div id="pill"><div id="pillOn"></div><div id="knob"></div></div>
+  </div>
+  <div id="journal">
+    <div class="A" style="position:absolute;left:40px;top:34px;font-size:84px">JOURNAL DE TRADES</div>
+    <div id="j1" class="jl" style="top:140px"><em>#01</em>Absorption vendeurs<small>entré trop tôt — à revoir</small></div>
+    <div id="j2" class="jl" style="top:272px"><em>#02</em>Delta faible<small>pas de signal — pas de trade</small></div>
+    <div id="j3" class="jl" style="top:404px"><em>#03</em>Absorption au support<small>plan respecté</small></div>
+    <div id="j4" class="jl" style="top:536px;border-bottom:0"><em>#04</em><span style="color:#999">…</span></div>
+  </div>
+</div></section>
+
+<!-- =========== S8 FIN  f1112-1299 =========== -->
+<section id="s8" class="scene"><div id="cam8" class="cam">
+  <div id="g8cam"></div>
+  <svg id="suv8" class="abs" style="left:300px;top:930px" width="360" height="170" viewBox="0 0 360 170">
+    <!-- generic SUV, rear, far away -->
+    <path d="M20 140 L20 92 Q24 70 50 64 L86 24 Q96 14 116 14 L244 14 Q264 14 274 24 L310 64 Q336 70 340 92 L340 140 Z" fill="#0b0b0b" stroke="#4a4a4a" stroke-width="3"/>
+    <path d="M98 30 L262 30 L292 62 L68 62 Z" fill="#000" stroke="#2c2c2c" stroke-width="3"/>
+    <rect x="20" y="140" width="56" height="26" rx="6" fill="#050505"/><rect x="284" y="140" width="56" height="26" rx="6" fill="#050505"/>
+  </svg>
+  <div id="tail8"></div>
+  <div id="t8g" class="ctr A" style="top:380px;font-size:210px">GARANTI</div>
+  <div id="strike8" class="strike" style="left:70px;top:478px;width:820px;transform:rotate(-7deg)"></div>
+  <div id="t8lire" class="ctr A" style="top:330px;font-size:132px">LIRE LE MARCHÉ</div>
+  <div id="mini8"></div>
+  <div id="t8app" class="ctr A" style="top:1010px;font-size:132px">ÇA S'APPREND.</div>
+  <div id="sub">
+    <div class="A" style="position:absolute;left:0;width:660px;top:34px;text-align:center;font-size:104px">+ ABONNE-TOI</div>
+    <div id="subOn"><div class="A" style="position:absolute;left:0;width:648px;top:28px;text-align:center;font-size:104px">ABONNÉ ✓</div></div>
+  </div>
+  <svg id="hand" viewBox="0 0 120 150"><path d="M0 0 L0 104 L26 80 L44 124 L66 115 L48 72 L84 72 Z" fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/></svg>
+</div></section>
+
+<div id="caps"></div>
+</div>
+
+<script src="./captions.js"></script>
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script>
+/* SEEK CONTRACT: every frame is a pure function of t. Static DOM is built first, then everything moves through M.* only. */
+const FPS = 30, DUR = 43.3;
+const M = window.__M = Motion.film({ fps: FPS, duration: DUR, width: 1080, height: 1920, clock: 'smooth' });
+const F = s => Math.round(s * FPS);
+const $ = s => document.querySelector(s);
+const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; return e; };
+
+/* ---------------- static construction ---------------- */
+// garage: ceiling strip lights + floor reflections in perspective, vanishing point (480, 980)
+function garage(host, lit) {
+  const vx = 480, vy = 980;
+  for (let i = 0; i < 14; i++) {
+    const z = 1 + i * .62, s = 1 / z;
+    const y = vy - 760 * s, w = 300 * s, h = Math.max(3, 22 * s);
+    if (y < 500) continue;
+    const a = lit ? Math.max(.18, 1 - i * .06) : Math.max(.08, .45 - i * .03);
+    [-1, 0, 1].forEach(side => {
+      const x = vx + side * 520 * s - w / 2;
+      host.appendChild(el('div', 'lamp', `left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${side ? a * .6 : a};box-shadow:0 0 ${30 * s}px ${8 * s}px rgba(255,255,255,${a * .5})`));
+    });
+    // ceiling beams
+    host.appendChild(el('div', '', `position:absolute;left:${vx - 900 * s}px;top:${y - 40 * s}px;width:${1800 * s}px;height:${Math.max(1, 6 * s)}px;background:#262626`));
+    // floor reflection of the centre lamp
+    host.appendChild(el('div', '', `position:absolute;left:${vx - w * .4}px;top:${vy + 420 * s}px;width:${w * .8}px;height:${Math.max(2, 8 * s)}px;background:rgba(255,255,255,${a * .22});filter:blur(${3 * s + 1}px)`));
+  }
+  // pillars
+  [-1, 1].forEach(side => { for (let i = 0; i < 6; i++) { const z = 1 + i * 1.1, s = 1 / z;
+    const pt = Math.max(500, vy - 760 * s); host.appendChild(el('div', '', `position:absolute;left:${vx + side * 700 * s - 60 * s}px;top:${pt}px;width:${120 * s}px;height:${vy + 420 * s - pt}px;background:linear-gradient(90deg,#121212,#202020 50%,#0d0d0d)`)); } });
+  host.appendChild(el('div', '', `position:absolute;left:0;top:${vy}px;width:1080px;height:2px;background:#1e1e1e`));
+}
+garage($('#g1cam'), true); garage($('#g8cam'), false);
+
+// S3 figures (2 rows of 5); survivor = row 2, middle
+const FIG = '<svg width="104" height="210" viewBox="0 0 104 210"><circle cx="52" cy="34" r="30" fill="#fff"/><path d="M8 210 L8 118 Q8 76 52 76 Q96 76 96 118 L96 210 Z" fill="#fff"/></svg>';
+const figs = [];
+for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) {
+  const f = el('div', 'fig', `left:${160 * c + 160 - 52}px;top:${r ? 902 : 612}px`, FIG); $('#figs').appendChild(f); figs.push(f);
+}
+const SURV = 7;
+
+// S4 chart: grey candles, the hero is white
+const C4 = [ // [cx, open, close, high, low] (y px; up candle when close < open)
+  [110, 1000, 930, 900, 1040], [190, 935, 980, 905, 1010], [270, 975, 890, 860, 1000], [350, 895, 940, 870, 975],
+  [480, 925, 750, 700, 970], [610, 760, 800, 730, 840], [690, 800, 720, 690, 830], [770, 725, 770, 700, 800], [850, 770, 690, 660, 790]];
+C4.forEach((c, i) => {
+  const hero = i === 4, [cx, o, cl, hi, lo] = c, top = Math.min(o, cl), h = Math.abs(o - cl), w = hero ? 70 : 54;
+  const d = el('div', 'cdl', `left:${cx - w / 2}px;top:0;width:${w}px;height:1920px;color:${hero ? '#fff' : '#555'}`);
+  d.id = 'c4_' + i;
+  d.appendChild(el('i', '', `top:${hi}px;height:${lo - hi}px`));
+  d.appendChild(el('b', '', `top:${top}px;height:${h}px;${cl > o && !hero ? 'background:#000;border:5px solid #555' : ''}`));
+  $('#chart4').appendChild(d);
+});
+
+// S5 footprint ladder: [sellers, buyers] per price, high price first (illustrative)
+const FP = [[12, 30], [45, 88], [96, 140], [150, 212], [230, 175], [120, 160], [60, 95], [20, 41]];
+const PX = ['1.0849', '1.0848', '1.0847', '1.0846', '1.0845', '1.0844', '1.0843', '1.0842'];
+const MAXV = 230, MAXW = 270;
+FP.forEach(([s, b], i) => {
+  const r = el('div', 'row', `top:${510 + i * 74}px`); r.id = 'r' + i;
+  const ws = Math.round(s / MAXV * MAXW), wb = Math.round(b / MAXV * MAXW);
+  r.appendChild(el('div', 'px', '', PX[i]));
+  const bs = el('div', 'bs sell', `left:${336 - ws}px;width:${ws}px;transform-origin:100% 50%`); bs.id = 'bs' + i; r.appendChild(bs);
+  const bb = el('div', 'bb buy', `left:424px;width:${wb}px;transform-origin:0% 50%`); bb.id = 'bb' + i; r.appendChild(bb);
+  const ns = el('div', 'ns', `left:${330 - ws - 96}px;width:90px;text-align:right`, s); ns.id = 'ns' + i; r.appendChild(ns);
+  const nb = el('div', 'nb', `left:${424 + wb + 8}px;width:90px`, b); nb.id = 'nb' + i; r.appendChild(nb);
+  r.appendChild(el('div', 'ln'));
+  $('#rows').appendChild(r);
+});
+
+// S6 seller blocks
+const BLK = [[60, 0], [295, 0], [530, 0]];
+BLK.forEach(([x], i) => { const b = el('div', 'blk sell', `left:${x}px;top:${700 - 170}px`); b.id = 'blk' + i; $('#pit').appendChild(b); });
+
+// S8 mini ladder
+[[40, 120], [160, 70], [90, 150], [30, 60]].forEach(([s, b], i) => {
+  const y = 560 + i * 92, k = 1.3;
+  $('#mini8').appendChild(el('div', 'abs sell', `left:${470 - s * k}px;top:${y}px;width:${s * k}px;height:66px`));
+  $('#mini8').appendChild(el('div', 'abs buy', `left:490px;top:${y}px;width:${b * k}px;height:66px`));
+});
+
+// captions
+const capEls = [];
+CAPS.forEach((g, gi) => {
+  const d = el('div', 'cg'); d.id = 'cg' + gi;
+  g.forEach((w, wi) => { const s = el('span', 'cw', '', w[0].replace(/ /g, '\u00a0')); s.id = `cw${gi}_${wi}`; d.appendChild(s); });
+  $('#caps').appendChild(d); capEls.push(d);
+});
+
+/* ---------------- timeline ---------------- */
+const CUT = { s2: 79, s3: 162, s4: 329, s5: 493, s6: 724, s7: 937, s8: 1112 };
+['#s2', '#s3', '#s4', '#s5', '#s6', '#s7', '#s8'].forEach(s => M.hide(s, 0));
+M.cut(CUT.s2, { hide: ['#s1'], show: ['#s2'], label: 'glare -> poster' });
+M.cut(CUT.s3, { hide: ['#s2'], show: ['#s3'], label: 'whip -> people' });
+M.cut(CUT.s4, { hide: ['#s3'], show: ['#s4'], label: 'survivor -> candle' });
+M.cut(CUT.s5, { hide: ['#s4'], show: ['#s5'], label: 'candle opens' });
+M.cut(CUT.s6, { hide: ['#s5'], show: ['#s6'], label: 'absorption' });
+M.cut(CUT.s7, { hide: ['#s6'], show: ['#s7'], label: 'crystal ball' });
+M.cut(CUT.s8, { hide: ['#s7'], show: ['#s8'], label: 'garage again' });
+
+/* captions: a group appears with its first word, each word lands 1 f before it is heard (white), then settles grey */
+CAPS.forEach((g, gi) => {
+  const on = Math.max(0, F(g[0][1]) - 1);
+  const next = gi + 1 < CAPS.length ? Math.max(0, F(CAPS[gi + 1][0][1]) - 1) : F(DUR);
+  const off = Math.min(next, F(g[g.length - 1][2]) + 14);
+  M.show('#cg' + gi, on, Math.max(off, on + 6));
+  g.forEach((w, wi) => {
+    const a = Math.max(0, F(w[1]) - 1), id = `#cw${gi}_${wi}`;
+    M.show(id, a);
+    M.kf(id, 'y', [[a, 16], [a + 5, 0, 'softLand']]);
+    const nxt = wi + 1 < g.length ? Math.max(a + 2, F(g[wi + 1][1]) - 1) : null;
+    if (nxt) M.kf(id, 'opacity', [[a, 1], [nxt, 1], [nxt, .5]]);
+  });
+});
+
+/* ===== S1 HOOK 0-79: headlights cut the black on frame 0, URUS crashes from 3.4x ===== */
+M.kf('#beams1', 'opacity', [[0, .35], [2, 1, 'cruise'], [4, .7], [7, 1]]);
+M.kf('#hl1L', 'opacity', [[0, .4], [2, 1, 'cruise']]); M.kf('#hl1R', 'opacity', [[0, .4], [2, 1, 'cruise']]);
+M.snap('#t1b', { at: 0, from: { scale: 3.4 }, to: { scale: 1 }, firstFrameShare: .7, tail: 10, origin: '50% 60%' });
+M.enter('#t1a', { at: 0, frames: 10, ease: 'softLand', from: { y: -40 } });
+M.enter('#t1c', { at: F(0.93) - 1, frames: 12, ease: 'snapSettle', from: { scale: 1.6, y: 30 }, smear: { axis: 'y', px: 26, frames: 3 } });
+M.camera('#g1cam', [[0, { scale: 1 }], [79, { scale: 1.32 }]], { origin: '480px 980px', ease: 'cruise' });
+M.kf('#suv1', 'y', [[0, 30], [50, 0, 'softLand']]);
+// "Alors écoute ça": push into the left headlight until its glare is the next white surface
+M.camera('#cam1', [[F(1.65), { scale: 1 }], [79, { scale: 5.5 }, 'gentleIn']], { origin: '280px 1026px' });
+M.kf('#t1a', 'opacity', [[F(1.9), 1], [F(2.3), 0]]); M.kf('#t1b', 'opacity', [[F(2.0), 1], [F(2.45), 0]]); M.kf('#t1c', 'opacity', [[F(1.95), 1], [F(2.35), 0]]);
+M.mark(0, 'show', 'headlights on');
+
+/* ===== S2 POSTER 79-162 ===== */
+M.enter('#poster', { at: 79, frames: 14, ease: 'snapSettle', from: { scale: 1.7, rotation: 0, blur: 10 }, to: { rotation: -3 } });
+M.drift('#cam2', { prop: 'scale', from: 1, to: 1.05, start: 79, end: 150 });
+M.enter('#garanti', { at: F(3.28) - 1, frames: 7, ease: 'crashIn', from: { scale: 1.7 } });
+// price tag drops on "vendre", swings once (the film's one spring)
+M.show('#tag', F(4.5) - 4);
+M.kf('#tag', 'y', [[F(4.5) - 4, -700], [F(4.5) + 2, 0, 'crashIn']]);
+M.kf('#tag', 'rotation', [[F(4.5) - 4, -40], [F(4.5) + 2, 16, 'cruise'], [F(4.5) + 10, -9, 'softInOut'], [F(4.5) + 18, 4, 'softInOut'], [F(4.5) + 26, 0, 'softInOut']]);
+M.mark(F(4.5) + 2, 'press', 'tag lands');
+// "truc." -> whip down
+M.whip('#cam2', { at: 150, dy: -1700, frames: 12, smearPx: 60 });
+
+/* ===== S3 AMF 162-329 ===== */
+M.enter('#cam3', { at: 162, frames: 10, ease: 'softLand', from: { y: 600 }, smear: { axis: 'y', px: 50, frames: 3 } });
+M.words('#t3forex', { at: F(5.8) - 1, mech: 'pop', gaps: [F(6.36) - F(5.8)], frames: 9 });
+M.hide('#t3forex', F(7.1) - 1);
+M.show('#t3n', F(7.1) - 1);
+M.snap('#t3n', { at: F(7.1) - 1, from: { scale: 2.2 }, to: { scale: 1 }, tail: 12 });
+M.cascade(figs, { at: 168, gaps: 2, fn: (e, f) => M.enter(e, { at: f, frames: 10, ease: 'softLand', from: { y: -120 } }) });
+// "ont perdu": 9 fall over and go grey, one stays white
+let fi = 0;
+figs.forEach((e, i) => {
+  if (i === SURV) return;
+  const a = F(8.6) + [0, 5, 2, 7, 3, 9, 4, 1, 6, 8][i] * 2 + (fi++ % 2);
+  M.kf(e, 'rotation', [[a, 0], [a + 9, (i % 2 ? 84 : -84), 'accelExit']]);
+  M.kf(e, 'opacity', [[a, 1], [a + 6, 1], [a + 6, .3]]);
+});
+M.mark(F(8.64), 'show', '9 fall');
+M.show('#src', F(9.7) - 1);
+M.enter('#src', { at: F(9.7) - 1, frames: 10, ease: 'softLand', from: { y: 24 } });
+// push onto the survivor: its body becomes the candle
+M.camera('#cam3', [[F(10.2), { scale: 1 }], [329, { scale: 2.6 }, 'gentleIn']], { origin: '480px 1060px' });
+
+/* ===== S4 CANDLE 329-493 ===== */
+M.kf('#chart4', 'x', [[329, 260], [F(12.8), 0, 'softLand']]);
+M.cascade(C4.map((c, i) => '#c4_' + i), { at: 329, gaps: 2, fn: (e, f) => M.enter(e, { at: f, frames: 9, ease: 'softLand', from: { y: 70 } }) });
+// "une bougie": dive onto the white candle (centre 480, 838)
+M.camera('#cam4', [[F(12.9), { scale: 1 }], [F(13.35), { scale: 3.2 }, 'whip'], [493, { scale: 3.35 }, 'cruise']], { origin: '480px 838px' });
+// "où le prix est allé": a dot walks open -> low -> high -> close
+M.show('#dot4', F(13.5));
+M.kf('#dot4', 'x', [[F(13.5), 480]]);
+M.kf('#dot4', 'y', [[F(13.5), 925], [F(13.9), 960, 'softInOut'], [F(14.5), 705, 'softInOut'], [F(15.0), 750, 'softLand']]);
+M.hide('#dot4', F(15.25));
+M.enter('#t4ou', { at: F(14.12) - 1, frames: 8, ease: 'crashIn', from: { scale: 1.8 } });
+M.hide('#t4ou', F(15.3));
+M.kf('#c4_4', 'opacity', [[F(15.3), 1], [F(15.5), .28]]);
+M.enter('#t4qui', { at: F(15.44) - 1, frames: 12, ease: 'snapSettle', from: { scale: 2.6, blur: 8 } });
+M.kf('#t4qui', 'scale', [[F(15.44) + 11, 1], [493, 1.06]], { ease: 'cruise' });
+
+/* ===== S5 FOOTPRINT 493-724: the candle opens like a car door ===== */
+// candle body (224x560 centred on 480,838 at the cut) widens into the ladder frame (760x592 at 100,510)
+M.kf('#candle5', 'scaleX', [[493, .309], [F(17.5), .309], [F(17.85), 1, 'whip']]);
+M.kf('#candle5', 'scaleY', [[493, .99], [F(17.5), .99], [F(17.85), 1, 'whip']]);
+M.kf('#candle5', 'y', [[493, 34], [F(17.5), 34], [F(17.85), 0, 'whip']]);
+M.kf('#wick5t', 'top', [[493, 376], [F(17.85), 380, 'whip']], { fmt: v => v + 'px' });
+M.kf('#wick5t', 'height', [[493, 173], [F(17.85), 130, 'whip']], { fmt: v => v + 'px' });
+M.kf(['#wick5t', '#wick5b'], 'scaleX', [[493, 1], [F(17.85), .3, 'whip']]);
+M.kf('#wick5b', 'top', [[493, 1131], [F(17.85), 1102, 'whip']], { fmt: v => v + 'px' });
+M.kf('#wick5b', 'height', [[493, 149], [F(17.85), 120, 'whip']], { fmt: v => v + 'px' });
+M.hide('#wick5t', F(17.95)); M.hide('#wick5b', F(17.95));
+M.words('#t5of', { at: F(16.47), mech: 'shrink', frames: 12 });
+const OPEN = F(17.92) - 1;
+M.kf('#doorL', 'rotationY', [[OPEN, 0], [OPEN + 12, -100, 'whip']]);
+M.kf('#doorR', 'rotationY', [[OPEN, 0], [OPEN + 12, 100, 'whip']]);
+M.hide('#candle5', OPEN + 13);
+M.mark(OPEN, 'snap', 'doors open');
+// rows of prices, then buyers, then sellers
+FP.forEach((_, i) => { M.hide('#r' + i, 0); M.show('#r' + i, OPEN + 2); });
+M.cascade(FP.map((_, i) => '#r' + i), { at: F(19.08) - 2, gaps: 1, fn: (e, f) => M.kf(e, 'x', [[f, -30], [f + 8, 0, 'softLand']]) });
+['bb', 'nb', 'bs', 'ns'].forEach(k => FP.forEach((_, i) => M.hide(`#${k}${i}`, 0)));
+M.enter('#lblB', { at: F(20.16) - 1, frames: 8, from: { x: 40 } });
+M.cascade(FP.map((_, i) => '#bb' + i), { at: F(20.16) - 1, gaps: 1, fn: (e, f, i) => { M.show(e, f); M.kf(e, 'scaleX', [[f, .12], [f + 7, 1, 'whip']]); M.show('#nb' + i, f + 5); } });
+M.enter('#lblS', { at: F(20.84) - 1, frames: 8, from: { x: -40 } });
+M.cascade(FP.map((_, i) => '#bs' + i), { at: F(20.84) - 1, gaps: 1, fn: (e, f, i) => { M.show(e, f); M.kf(e, 'scaleX', [[f, .12], [f + 7, 1, 'whip']]); M.show('#ns' + i, f + 5); } });
+// "attaquent": the whole ladder punches once
+M.kf('#rows', 'scale', [[F(21.36) - 1, 1], [F(21.36) + 2, 1.035, 'crashIn'], [F(21.36) + 10, 1, 'softLand']]);
+// "la différence": totals; "delta": the answer replaces the title
+M.exit('#t5of', { at: F(22.16) - 6, frames: 5, ease: 'accelExit', to: { y: -80 }, hide: true });
+M.words('#t5eq', { at: F(22.16) - 1, mech: 'rise', gaps: [5, 5], frames: 10, dist: 50 });
+M.hide('#t5eq', F(23.52) - 1);
+M.hide('#t5d', 0);
+M.show('#t5d', F(23.52) - 1);
+M.snap('#t5d', { at: F(23.52) - 1, from: { scale: 2.2 }, to: { scale: 1 }, tail: 12 });
+M.drift('#cam5', { prop: 'scale', from: 1, to: 1.04, start: F(18.6), end: 724 });
+
+/* ===== S6 ABSORPTION 724-937 ===== */
+M.enter('#cam6', { at: 724, frames: 9, ease: 'softLand', from: { y: -260 }, smear: { axis: 'y', px: 40, frames: 3 } });
+const HITS = [F(25.28) - 1, F(26.16) - 1, F(26.5)];
+const SINK = F(28.8) - 1;
+HITS.forEach((h, i) => {
+  const b = '#blk' + i;
+  M.show(b, h - 7);
+  M.kf(b, 'y', [[h - 7, -640], [h, 0, 'gentleIn'], [h + 2, 14, 'cruise'], [h + 8, 0, 'softLand'], [SINK + i * 2, 0], [SINK + i * 2 + 10, 190, 'accelExit']]);
+  M.kf(b, 'scaleY', [[h, 1], [h + 2, .84, 'cruise'], [h + 9, 1, 'softLand']]);
+  M.mark(h, 'press', 'seller hit ' + (i + 1));
+});
+BLK.forEach((_, i) => M.hide('#blk' + i, 0));
+// shakes on hits (one track on the camera)
+const shakeY = [[724 + 9, 0]];
+HITS.forEach(h => shakeY.push([h, 0], [h + 1, 22, 'cruise'], [h + 3, -12, 'cruise'], [h + 5, 6, 'cruise'], [h + 8, 0, 'softLand']));
+const t6abs = F(30.48) - 1;
+shakeY.push([t6abs, 0], [t6abs + 1, 26, 'cruise'], [t6abs + 3, -14, 'cruise'], [t6abs + 6, 0, 'softLand']);
+M.kf('#pline', 'y', [[724, 0], ...HITS.flatMap(h => [[h, 0], [h + 2, 12, 'cruise'], [h + 7, 0, 'softLand']])]);
+M.kf('#wall', 'y', [[724, 0], ...HITS.flatMap(h => [[h, 0], [h + 2, 10, 'cruise'], [h + 7, 0, 'softLand']])]);
+const cam6s = M.wrap('#cam6');
+M.kf(cam6s, 'y', shakeY);
+M.hide('#t6tap', 0); M.show('#t6tap', HITS[0]); M.snap('#t6tap', { at: HITS[0], from: { scale: 1.8 }, to: { scale: 1 }, tail: 10 });
+M.hide('#t6enc', 0); M.show('#t6enc', F(26.32) - 1); M.snap('#t6enc', { at: F(26.32) - 1, from: { scale: 1.8 }, to: { scale: 1 }, tail: 10 });
+M.hide(['#t6tap', '#t6enc'], F(27.04) - 1);
+// "et le prix bouge plus"
+M.hide('#t6b', 0);
+M.words('#t6a', { at: F(27.04) - 1, mech: 'rise', gaps: [4], frames: 9 });
+M.show('#t6b', F(27.52) - 1);
+M.snap('#t6b', { at: F(27.52) - 1, from: { scale: 1.9 }, to: { scale: 1 }, tail: 12 });
+M.kf('#ptag', 'opacity', [[724, 0], [F(27.5), 0], [F(27.5), 1]]);
+// "quelqu'un encaisse tout": blocks sink into the wall, the wall thickens
+M.kf('#wall', 'height', [[SINK, 54], [SINK + 14, 170, 'softLand']], { fmt: v => v + 'px' });
+M.kf('#ptag', 'y', [[SINK, 0], [SINK + 14, 116, 'softLand']]);
+M.exit('#t6a', { at: F(29.6), frames: 7, ease: 'accelExit', to: { y: -60 }, hide: true });
+M.exit('#t6b', { at: F(29.65), frames: 7, ease: 'accelExit', to: { y: -60 }, hide: true });
+// "absorption": full-width hit
+M.hide('#t6abs', 0); M.show('#t6abs', t6abs);
+M.snap('#t6abs', { at: t6abs, from: { scale: 2.8 }, to: { scale: 1 }, firstFrameShare: .62, tail: 14 });
+M.kf('#t6abs', 'scale', [[t6abs + 16, 1], [937, 1.05]], { ease: 'cruise' });
+
+/* ===== S7 937-1112 ===== */
+M.enter('#ballG', { at: 937, frames: 12, ease: 'softLand', from: { scale: 1.35, y: 40 } });
+M.hide('#strike7', 0); M.show('#strike7', F(31.92) - 2);
+M.kf('#strike7', 'scaleX', [[F(31.92) - 2, .05], [F(31.92) + 3, 1, 'whip']]);
+M.mark(F(31.92) - 2, 'snap', 'ball barred');
+M.exit('#ballG', { at: F(32.75), frames: 8, ease: 'accelExit', to: { y: 700, rotation: 14 }, hide: true });
+M.hide('#t7c', 0); M.show('#t7c', F(32.88) - 1);
+M.snap('#t7c', { at: F(32.88) - 1, from: { scale: 2.4 }, to: { scale: 1 }, tail: 13 });
+M.exit('#t7c', { at: F(33.9), frames: 7, ease: 'accelExit', to: { y: -500 }, hide: true });
+// demo switch: enters on "commences", flips on "démo"
+M.enter('#demoG', { at: F(33.95), frames: 10, ease: 'softLand', from: { y: 500 }, smear: { axis: 'y', px: 30, frames: 3 } });
+M.hide('#pillOn', 0); M.show('#pillOn', F(34.4) + 4);
+M.kf('#knob', 'x', [[F(34.4) - 1, 0], [F(34.4) + 6, 380, 'whip']]);
+M.kf('#knob', 'backgroundColor', [[F(34.4) + 4, '#fff'], [F(34.4) + 4, '#000']]);
+M.kf('#lblReel', 'opacity', [[F(34.4) + 4, 1], [F(34.4) + 4, .35]]);
+M.mark(F(34.4) - 1, 'press', 'demo switch');
+M.hide('#t7zero', 0); M.show('#t7zero', F(34.96) - 1);
+M.snap('#t7zero', { at: F(34.96) - 1, from: { scale: 2.2 }, to: { scale: 1 }, tail: 12 });
+// journal slides up on "et tu notes", lines written one by one
+M.exit('#demoG', { at: F(35.6), frames: 8, ease: 'accelExit', to: { y: -900 }, hide: true });
+M.exit('#t7zero', { at: F(35.6), frames: 8, ease: 'accelExit', to: { y: -900 }, hide: true });
+M.enter('#journal', { at: F(35.75), frames: 11, ease: 'softLand', from: { y: 1100 }, smear: { axis: 'y', px: 40, frames: 3 } });
+['#j1', '#j2', '#j3', '#j4'].forEach((j, i) => { const a = F(36.08) + i * 6; M.hide(j, 0); M.show(j, a); M.kf(j, 'x', [[a, -40], [a + 8, 0, 'softLand']]); });
+M.drift('#journal', { prop: 'scale', from: 1, to: 1.04, start: F(36.2), end: 1112 });
+
+/* ===== S8 1112-1299 ===== */
+M.camera('#g8cam', [[1112, { scale: 1.25 }], [1180, { scale: 1 }, 'glide']], { origin: '480px 980px' });
+M.kf('#tail8', 'opacity', [[1112, .6], [1115, 1, 'cruise']]);
+M.hide('#t8g', 0); M.show('#t8g', F(38.48) - 2);
+M.snap('#t8g', { at: F(38.48) - 2, from: { scale: 2.6 }, to: { scale: 1 }, tail: 12 });
+M.hide('#strike8', 0); M.show('#strike8', F(38.95));
+M.kf('#strike8', 'scaleX', [[F(38.95), .04], [F(38.95) + 5, 1, 'whip']]);
+M.mark(F(38.95), 'snap', 'garanti struck');
+['#t8g', '#strike8', '#suv8', '#tail8', '#g8cam'].forEach(s => M.hide(s, F(39.4) - 1));
+M.words('#t8lire', { at: F(39.4) - 1, mech: 'rise', gaps: [4, 4], frames: 9, dist: 60 });
+M.hide('#mini8', 0); M.show('#mini8', F(39.4) - 1);
+M.enter('#mini8', { at: F(39.4) - 1, frames: 10, ease: 'softLand', from: { scale: 1.3 } });
+M.words('#t8app', { at: F(40.28) - 1, mech: 'pop', gaps: [4], frames: 9 });
+// subscribe
+['#t8lire', '#mini8', '#t8app'].forEach(s => M.hide(s, F(41.04) - 1));
+M.hide('#sub', 0); M.show('#sub', F(41.04) - 1);
+M.snap('#sub', { at: F(41.04) - 1, from: { scale: 2.3 }, to: { scale: 1 }, tail: 13 });
+M.hide('#subOn', 0);
+const PRESS = F(42.1);
+M.cursor('#hand', { keys: [[PRESS - 22, 1000, 1500, 3, -20], [PRESS - 10, 650, 880, 1.4, -8], [PRESS - 4, 600, 800, 1, 0]], ease: 'glide' });
+M.press('#hand', '#sub', { at: PRESS, cursorDepth: .82, targetDepth: .9, lag: 1, frames: 3, release: true });
+M.show('#subOn', PRESS + 2);
+M.drift('#cam8', { prop: 'scale', from: 1, to: .96, start: PRESS, end: 1299 });
+
+window.__ready = Motion.loaded().then(() => { if (/selftest/.test(location.search)) Motion.selfTest(M, { samples: 24 }); });
+</script>
+</body>
+</html>
