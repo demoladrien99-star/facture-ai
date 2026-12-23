@@ -1,0 +1,1616 @@
+[
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": "#s1"
+ },
+ {
+  "t": 0.6,
+  "frame": 18,
+  "type": "enter",
+  "label": "#t1a"
+ },
+ {
+  "t": 1.5667,
+  "frame": 47,
+  "type": "enter",
+  "label": "c'est"
+ },
+ {
+  "t": 1.5667,
+  "frame": 47,
+  "type": "word",
+  "label": "c'est"
+ },
+ {
+  "t": 1.7667,
+  "frame": 53,
+  "type": "enter",
+  "label": "quand"
+ },
+ {
+  "t": 1.7667,
+  "frame": 53,
+  "type": "word",
+  "label": "quand"
+ },
+ {
+  "t": 1.9333,
+  "frame": 58,
+  "type": "enter",
+  "label": "le"
+ },
+ {
+  "t": 1.9333,
+  "frame": 58,
+  "type": "word",
+  "label": "le"
+ },
+ {
+  "t": 2.0333,
+  "frame": 61,
+  "type": "enter",
+  "label": "prix"
+ },
+ {
+  "t": 2.0333,
+  "frame": 61,
+  "type": "word",
+  "label": "prix"
+ },
+ {
+  "t": 2.0333,
+  "frame": 61,
+  "type": "enter",
+  "label": "#lvl1"
+ },
+ {
+  "t": 2.2,
+  "frame": 66,
+  "type": "enter",
+  "label": "#lvl1t"
+ },
+ {
+  "t": 2.3,
+  "frame": 69,
+  "type": "enter",
+  "label": "devrait"
+ },
+ {
+  "t": 2.3,
+  "frame": 69,
+  "type": "word",
+  "label": "devrait"
+ },
+ {
+  "t": 2.5667,
+  "frame": 77,
+  "type": "enter",
+  "label": "bouger…"
+ },
+ {
+  "t": 2.5667,
+  "frame": 77,
+  "type": "word",
+  "label": "bouger…"
+ },
+ {
+  "t": 2.6,
+  "frame": 78,
+  "type": "show",
+  "label": "#ghost"
+ },
+ {
+  "t": 3.5,
+  "frame": 105,
+  "type": "enter",
+  "label": "et"
+ },
+ {
+  "t": 3.5,
+  "frame": 105,
+  "type": "word",
+  "label": "et"
+ },
+ {
+  "t": 3.6333,
+  "frame": 109,
+  "type": "enter",
+  "label": "qu'il"
+ },
+ {
+  "t": 3.6333,
+  "frame": 109,
+  "type": "word",
+  "label": "qu'il"
+ },
+ {
+  "t": 3.7667,
+  "frame": 113,
+  "type": "enter",
+  "label": "ne"
+ },
+ {
+  "t": 3.7667,
+  "frame": 113,
+  "type": "word",
+  "label": "ne"
+ },
+ {
+  "t": 3.8,
+  "frame": 114,
+  "type": "show",
+  "label": "#carrier"
+ },
+ {
+  "t": 3.9,
+  "frame": 117,
+  "type": "enter",
+  "label": "bouge"
+ },
+ {
+  "t": 3.9,
+  "frame": 117,
+  "type": "word",
+  "label": "bouge"
+ },
+ {
+  "t": 4.2,
+  "frame": 126,
+  "type": "enter",
+  "label": "pas."
+ },
+ {
+  "t": 4.2,
+  "frame": 126,
+  "type": "word",
+  "label": "pas."
+ },
+ {
+  "t": 4.6,
+  "frame": 138,
+  "type": "exit",
+  "label": "#t1a,#t1b,#t1d,#t1c,#lvl1t"
+ },
+ {
+  "t": 4.6,
+  "frame": 138,
+  "type": "exit",
+  "label": "#walk1,#lvl1"
+ },
+ {
+  "t": 4.6,
+  "frame": 138,
+  "type": "show",
+  "label": "#s2"
+ },
+ {
+  "t": 4.6667,
+  "frame": 140,
+  "type": "enter",
+  "label": ".lr"
+ },
+ {
+  "t": 4.6667,
+  "frame": 140,
+  "type": "cascade",
+  "label": ".lr"
+ },
+ {
+  "t": 4.7,
+  "frame": 141,
+  "type": "enter",
+  "label": "Regarde."
+ },
+ {
+  "t": 4.7,
+  "frame": 141,
+  "type": "word",
+  "label": "Regarde."
+ },
+ {
+  "t": 4.7333,
+  "frame": 142,
+  "type": "enter",
+  "label": ".lr"
+ },
+ {
+  "t": 4.7333,
+  "frame": 142,
+  "type": "cascade",
+  "label": ".lr"
+ },
+ {
+  "t": 4.8,
+  "frame": 144,
+  "type": "enter",
+  "label": ".lr"
+ },
+ {
+  "t": 4.8,
+  "frame": 144,
+  "type": "cascade",
+  "label": ".lr"
+ },
+ {
+  "t": 4.8667,
+  "frame": 146,
+  "type": "enter",
+  "label": ".lr"
+ },
+ {
+  "t": 4.8667,
+  "frame": 146,
+  "type": "cascade",
+  "label": ".lr"
+ },
+ {
+  "t": 4.9333,
+  "frame": 148,
+  "type": "enter",
+  "label": ".lr"
+ },
+ {
+  "t": 4.9333,
+  "frame": 148,
+  "type": "cascade",
+  "label": ".lr"
+ },
+ {
+  "t": 5,
+  "frame": 150,
+  "type": "enter",
+  "label": ".lr"
+ },
+ {
+  "t": 5,
+  "frame": 150,
+  "type": "cascade",
+  "label": ".lr"
+ },
+ {
+  "t": 5.0667,
+  "frame": 152,
+  "type": "enter",
+  "label": ".lr"
+ },
+ {
+  "t": 5.0667,
+  "frame": 152,
+  "type": "cascade",
+  "label": ".lr"
+ },
+ {
+  "t": 5.4667,
+  "frame": 164,
+  "type": "exit",
+  "label": "#t2a"
+ },
+ {
+  "t": 5.5667,
+  "frame": 167,
+  "type": "enter",
+  "label": "Les"
+ },
+ {
+  "t": 5.5667,
+  "frame": 167,
+  "type": "word",
+  "label": "Les"
+ },
+ {
+  "t": 5.7,
+  "frame": 171,
+  "type": "enter",
+  "label": "vendeurs"
+ },
+ {
+  "t": 5.7,
+  "frame": 171,
+  "type": "word",
+  "label": "vendeurs"
+ },
+ {
+  "t": 5.8667,
+  "frame": 176,
+  "type": "show",
+  "label": ".sbw"
+ },
+ {
+  "t": 6.1333,
+  "frame": 184,
+  "type": "enter",
+  "label": "attaquent"
+ },
+ {
+  "t": 6.1333,
+  "frame": 184,
+  "type": "word",
+  "label": "attaquent"
+ },
+ {
+  "t": 6.1333,
+  "frame": 184,
+  "type": "show",
+  "label": "#flash"
+ },
+ {
+  "t": 6.1667,
+  "frame": 185,
+  "type": "show",
+  "label": ".cnt"
+ },
+ {
+  "t": 6.5,
+  "frame": 195,
+  "type": "enter",
+  "label": "au"
+ },
+ {
+  "t": 6.5,
+  "frame": 195,
+  "type": "word",
+  "label": "au"
+ },
+ {
+  "t": 6.6,
+  "frame": 198,
+  "type": "enter",
+  "label": "marché."
+ },
+ {
+  "t": 6.6,
+  "frame": 198,
+  "type": "word",
+  "label": "marché."
+ },
+ {
+  "t": 7.1,
+  "frame": 213,
+  "type": "show",
+  "label": ".sbw"
+ },
+ {
+  "t": 7.1333,
+  "frame": 214,
+  "type": "exit",
+  "label": "#t2b,#t2c"
+ },
+ {
+  "t": 7.2333,
+  "frame": 217,
+  "type": "enter",
+  "label": "Ils"
+ },
+ {
+  "t": 7.2333,
+  "frame": 217,
+  "type": "word",
+  "label": "Ils"
+ },
+ {
+  "t": 7.3667,
+  "frame": 221,
+  "type": "enter",
+  "label": "frappent"
+ },
+ {
+  "t": 7.3667,
+  "frame": 221,
+  "type": "word",
+  "label": "frappent"
+ },
+ {
+  "t": 7.4,
+  "frame": 222,
+  "type": "show",
+  "label": ".cnt"
+ },
+ {
+  "t": 7.5333,
+  "frame": 226,
+  "type": "show",
+  "label": ".sbw"
+ },
+ {
+  "t": 7.6333,
+  "frame": 229,
+  "type": "enter",
+  "label": "le"
+ },
+ {
+  "t": 7.6333,
+  "frame": 229,
+  "type": "word",
+  "label": "le"
+ },
+ {
+  "t": 7.8,
+  "frame": 234,
+  "type": "enter",
+  "label": "même"
+ },
+ {
+  "t": 7.8,
+  "frame": 234,
+  "type": "word",
+  "label": "même"
+ },
+ {
+  "t": 7.8333,
+  "frame": 235,
+  "type": "show",
+  "label": ".cnt"
+ },
+ {
+  "t": 7.8333,
+  "frame": 235,
+  "type": "show",
+  "label": ".sbw"
+ },
+ {
+  "t": 8.1,
+  "frame": 243,
+  "type": "enter",
+  "label": "prix,"
+ },
+ {
+  "t": 8.1,
+  "frame": 243,
+  "type": "word",
+  "label": "prix,"
+ },
+ {
+  "t": 8.1333,
+  "frame": 244,
+  "type": "show",
+  "label": ".cnt"
+ },
+ {
+  "t": 8.1667,
+  "frame": 245,
+  "type": "show",
+  "label": ".sbw"
+ },
+ {
+  "t": 8.4333,
+  "frame": 253,
+  "type": "enter",
+  "label": "encore"
+ },
+ {
+  "t": 8.4333,
+  "frame": 253,
+  "type": "word",
+  "label": "encore"
+ },
+ {
+  "t": 8.4667,
+  "frame": 254,
+  "type": "show",
+  "label": ".cnt"
+ },
+ {
+  "t": 8.9,
+  "frame": 267,
+  "type": "show",
+  "label": ".sbw"
+ },
+ {
+  "t": 9,
+  "frame": 270,
+  "type": "enter",
+  "label": "et"
+ },
+ {
+  "t": 9,
+  "frame": 270,
+  "type": "word",
+  "label": "et"
+ },
+ {
+  "t": 9.1667,
+  "frame": 275,
+  "type": "enter",
+  "label": "encore."
+ },
+ {
+  "t": 9.1667,
+  "frame": 275,
+  "type": "word",
+  "label": "encore."
+ },
+ {
+  "t": 9.2,
+  "frame": 276,
+  "type": "show",
+  "label": ".cnt"
+ },
+ {
+  "t": 10.0333,
+  "frame": 301,
+  "type": "exit",
+  "label": "#t2d,#t2e"
+ },
+ {
+  "t": 10.1333,
+  "frame": 304,
+  "type": "enter",
+  "label": "En"
+ },
+ {
+  "t": 10.1333,
+  "frame": 304,
+  "type": "word",
+  "label": "En"
+ },
+ {
+  "t": 10.4,
+  "frame": 312,
+  "type": "enter",
+  "label": "face,"
+ },
+ {
+  "t": 10.4,
+  "frame": 312,
+  "type": "word",
+  "label": "face,"
+ },
+ {
+  "t": 10.8,
+  "frame": 324,
+  "type": "enter",
+  "label": "un"
+ },
+ {
+  "t": 10.8,
+  "frame": 324,
+  "type": "word",
+  "label": "un"
+ },
+ {
+  "t": 10.9333,
+  "frame": 328,
+  "type": "enter",
+  "label": "acheteur"
+ },
+ {
+  "t": 10.9333,
+  "frame": 328,
+  "type": "word",
+  "label": "acheteur"
+ },
+ {
+  "t": 10.9333,
+  "frame": 328,
+  "type": "enter",
+  "label": "#wall"
+ },
+ {
+  "t": 11.3667,
+  "frame": 341,
+  "type": "enter",
+  "label": "passif"
+ },
+ {
+  "t": 11.3667,
+  "frame": 341,
+  "type": "word",
+  "label": "passif"
+ },
+ {
+  "t": 11.7,
+  "frame": 351,
+  "type": "enter",
+  "label": "a"
+ },
+ {
+  "t": 11.7,
+  "frame": 351,
+  "type": "word",
+  "label": "a"
+ },
+ {
+  "t": 11.7667,
+  "frame": 353,
+  "type": "enter",
+  "label": "placé"
+ },
+ {
+  "t": 11.7667,
+  "frame": 353,
+  "type": "word",
+  "label": "placé"
+ },
+ {
+  "t": 12.1333,
+  "frame": 364,
+  "type": "enter",
+  "label": "des"
+ },
+ {
+  "t": 12.1333,
+  "frame": 364,
+  "type": "word",
+  "label": "des"
+ },
+ {
+  "t": 12.3,
+  "frame": 369,
+  "type": "enter",
+  "label": "ordres"
+ },
+ {
+  "t": 12.3,
+  "frame": 369,
+  "type": "word",
+  "label": "ordres"
+ },
+ {
+  "t": 12.7,
+  "frame": 381,
+  "type": "enter",
+  "label": "limites."
+ },
+ {
+  "t": 12.7,
+  "frame": 381,
+  "type": "word",
+  "label": "limites."
+ },
+ {
+  "t": 13.1333,
+  "frame": 394,
+  "type": "exit",
+  "label": "#t3a,#t3b"
+ },
+ {
+  "t": 13.2333,
+  "frame": 397,
+  "type": "enter",
+  "label": "Il"
+ },
+ {
+  "t": 13.2333,
+  "frame": 397,
+  "type": "word",
+  "label": "Il"
+ },
+ {
+  "t": 13.4333,
+  "frame": 403,
+  "type": "enter",
+  "label": "prend"
+ },
+ {
+  "t": 13.4333,
+  "frame": 403,
+  "type": "word",
+  "label": "prend"
+ },
+ {
+  "t": 13.4667,
+  "frame": 404,
+  "type": "exit",
+  "label": ".sb"
+ },
+ {
+  "t": 13.4667,
+  "frame": 404,
+  "type": "cascade",
+  "label": ".sb"
+ },
+ {
+  "t": 13.5333,
+  "frame": 406,
+  "type": "exit",
+  "label": ".sb"
+ },
+ {
+  "t": 13.5333,
+  "frame": 406,
+  "type": "cascade",
+  "label": ".sb"
+ },
+ {
+  "t": 13.6,
+  "frame": 408,
+  "type": "exit",
+  "label": ".sb"
+ },
+ {
+  "t": 13.6,
+  "frame": 408,
+  "type": "cascade",
+  "label": ".sb"
+ },
+ {
+  "t": 13.6667,
+  "frame": 410,
+  "type": "exit",
+  "label": ".sb"
+ },
+ {
+  "t": 13.6667,
+  "frame": 410,
+  "type": "cascade",
+  "label": ".sb"
+ },
+ {
+  "t": 13.7,
+  "frame": 411,
+  "type": "enter",
+  "label": "tout."
+ },
+ {
+  "t": 13.7,
+  "frame": 411,
+  "type": "word",
+  "label": "tout."
+ },
+ {
+  "t": 13.7,
+  "frame": 411,
+  "type": "enter",
+  "label": "#cntR"
+ },
+ {
+  "t": 13.7333,
+  "frame": 412,
+  "type": "exit",
+  "label": ".sb"
+ },
+ {
+  "t": 13.7333,
+  "frame": 412,
+  "type": "cascade",
+  "label": ".sb"
+ },
+ {
+  "t": 13.8,
+  "frame": 414,
+  "type": "exit",
+  "label": ".sb"
+ },
+ {
+  "t": 13.8,
+  "frame": 414,
+  "type": "cascade",
+  "label": ".sb"
+ },
+ {
+  "t": 14.2667,
+  "frame": 428,
+  "type": "exit",
+  "label": "#t3c,#ladcam"
+ },
+ {
+  "t": 14.2667,
+  "frame": 428,
+  "type": "show",
+  "label": "#s4"
+ },
+ {
+  "t": 14.2667,
+  "frame": 428,
+  "type": "enter",
+  "label": "#fp"
+ },
+ {
+  "t": 14.3,
+  "frame": 429,
+  "type": "enter",
+  "label": "Sur"
+ },
+ {
+  "t": 14.3,
+  "frame": 429,
+  "type": "word",
+  "label": "Sur"
+ },
+ {
+  "t": 14.4,
+  "frame": 432,
+  "type": "enter",
+  "label": "le"
+ },
+ {
+  "t": 14.4,
+  "frame": 432,
+  "type": "word",
+  "label": "le"
+ },
+ {
+  "t": 14.4667,
+  "frame": 434,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 14.4667,
+  "frame": 434,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 14.5333,
+  "frame": 436,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 14.5333,
+  "frame": 436,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 14.5333,
+  "frame": 436,
+  "type": "enter",
+  "label": "footprint,"
+ },
+ {
+  "t": 14.5333,
+  "frame": 436,
+  "type": "word",
+  "label": "footprint,"
+ },
+ {
+  "t": 14.6,
+  "frame": 438,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 14.6,
+  "frame": 438,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 14.6667,
+  "frame": 440,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 14.6667,
+  "frame": 440,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 14.7333,
+  "frame": 442,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 14.7333,
+  "frame": 442,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 14.8,
+  "frame": 444,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 14.8,
+  "frame": 444,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 14.8667,
+  "frame": 446,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 14.8667,
+  "frame": 446,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 14.9333,
+  "frame": 448,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 14.9333,
+  "frame": 448,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 15.1667,
+  "frame": 455,
+  "type": "enter",
+  "label": "ça"
+ },
+ {
+  "t": 15.1667,
+  "frame": 455,
+  "type": "word",
+  "label": "ça"
+ },
+ {
+  "t": 15.3,
+  "frame": 459,
+  "type": "enter",
+  "label": "se"
+ },
+ {
+  "t": 15.3,
+  "frame": 459,
+  "type": "word",
+  "label": "se"
+ },
+ {
+  "t": 15.3667,
+  "frame": 461,
+  "type": "enter",
+  "label": "voit"
+ },
+ {
+  "t": 15.3667,
+  "frame": 461,
+  "type": "word",
+  "label": "voit"
+ },
+ {
+  "t": 15.3667,
+  "frame": 461,
+  "type": "enter",
+  "label": ":"
+ },
+ {
+  "t": 15.3667,
+  "frame": 461,
+  "type": "word",
+  "label": ":"
+ },
+ {
+  "t": 16,
+  "frame": 480,
+  "type": "exit",
+  "label": "#t4a,#t4e"
+ },
+ {
+  "t": 16.1,
+  "frame": 483,
+  "type": "enter",
+  "label": "énorme"
+ },
+ {
+  "t": 16.1,
+  "frame": 483,
+  "type": "word",
+  "label": "énorme"
+ },
+ {
+  "t": 16.3333,
+  "frame": 490,
+  "type": "show",
+  "label": ".ns"
+ },
+ {
+  "t": 16.5333,
+  "frame": 496,
+  "type": "enter",
+  "label": "volume"
+ },
+ {
+  "t": 16.5333,
+  "frame": 496,
+  "type": "word",
+  "label": "volume"
+ },
+ {
+  "t": 16.8,
+  "frame": 504,
+  "type": "enter",
+  "label": "vendeur,"
+ },
+ {
+  "t": 16.8,
+  "frame": 504,
+  "type": "word",
+  "label": "vendeur,"
+ },
+ {
+  "t": 17.6,
+  "frame": 528,
+  "type": "enter",
+  "label": "delta"
+ },
+ {
+  "t": 17.6,
+  "frame": 528,
+  "type": "word",
+  "label": "delta"
+ },
+ {
+  "t": 17.6,
+  "frame": 528,
+  "type": "enter",
+  "label": "#delta"
+ },
+ {
+  "t": 17.9,
+  "frame": 537,
+  "type": "enter",
+  "label": "très"
+ },
+ {
+  "t": 17.9,
+  "frame": 537,
+  "type": "word",
+  "label": "très"
+ },
+ {
+  "t": 18.1333,
+  "frame": 544,
+  "type": "enter",
+  "label": "négatif…"
+ },
+ {
+  "t": 18.1333,
+  "frame": 544,
+  "type": "word",
+  "label": "négatif…"
+ },
+ {
+  "t": 19,
+  "frame": 570,
+  "type": "exit",
+  "label": "#t4b,#t4c"
+ },
+ {
+  "t": 19.1,
+  "frame": 573,
+  "type": "enter",
+  "label": "mais"
+ },
+ {
+  "t": 19.1,
+  "frame": 573,
+  "type": "word",
+  "label": "mais"
+ },
+ {
+  "t": 19.2,
+  "frame": 576,
+  "type": "enter",
+  "label": "le"
+ },
+ {
+  "t": 19.2,
+  "frame": 576,
+  "type": "word",
+  "label": "le"
+ },
+ {
+  "t": 19.3333,
+  "frame": 580,
+  "type": "enter",
+  "label": "prix"
+ },
+ {
+  "t": 19.3333,
+  "frame": 580,
+  "type": "word",
+  "label": "prix"
+ },
+ {
+  "t": 19.5667,
+  "frame": 587,
+  "type": "enter",
+  "label": "tient."
+ },
+ {
+  "t": 19.5667,
+  "frame": 587,
+  "type": "word",
+  "label": "tient."
+ },
+ {
+  "t": 19.5667,
+  "frame": 587,
+  "type": "enter",
+  "label": "#hold"
+ },
+ {
+  "t": 20.3,
+  "frame": 609,
+  "type": "exit",
+  "label": "#fpw,#hold"
+ },
+ {
+  "t": 20.3,
+  "frame": 609,
+  "type": "exit",
+  "label": "#t4d,#delta"
+ },
+ {
+  "t": 20.3,
+  "frame": 609,
+  "type": "show",
+  "label": "#s5"
+ },
+ {
+  "t": 20.3333,
+  "frame": 610,
+  "type": "enter",
+  "label": "Quand"
+ },
+ {
+  "t": 20.3333,
+  "frame": 610,
+  "type": "word",
+  "label": "Quand"
+ },
+ {
+  "t": 20.3667,
+  "frame": 611,
+  "type": "enter",
+  "label": "#lvl5"
+ },
+ {
+  "t": 20.4333,
+  "frame": 613,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 20.4333,
+  "frame": 613,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 20.4333,
+  "frame": 613,
+  "type": "enter",
+  "label": "les"
+ },
+ {
+  "t": 20.4333,
+  "frame": 613,
+  "type": "word",
+  "label": "les"
+ },
+ {
+  "t": 20.5333,
+  "frame": 616,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 20.5333,
+  "frame": 616,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 20.5667,
+  "frame": 617,
+  "type": "enter",
+  "label": "vendeurs"
+ },
+ {
+  "t": 20.5667,
+  "frame": 617,
+  "type": "word",
+  "label": "vendeurs"
+ },
+ {
+  "t": 20.6333,
+  "frame": 619,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 20.6333,
+  "frame": 619,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 20.7333,
+  "frame": 622,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 20.7333,
+  "frame": 622,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 20.8333,
+  "frame": 625,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 20.8333,
+  "frame": 625,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 20.8333,
+  "frame": 625,
+  "type": "enter",
+  "label": "s'épuisent,"
+ },
+ {
+  "t": 20.8333,
+  "frame": 625,
+  "type": "word",
+  "label": "s'épuisent,"
+ },
+ {
+  "t": 20.9333,
+  "frame": 628,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 20.9333,
+  "frame": 628,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 21.6667,
+  "frame": 650,
+  "type": "enter",
+  "label": "le"
+ },
+ {
+  "t": 21.6667,
+  "frame": 650,
+  "type": "word",
+  "label": "le"
+ },
+ {
+  "t": 21.8,
+  "frame": 654,
+  "type": "enter",
+  "label": "prix"
+ },
+ {
+  "t": 21.8,
+  "frame": 654,
+  "type": "word",
+  "label": "prix"
+ },
+ {
+  "t": 21.9667,
+  "frame": 659,
+  "type": "enter",
+  "label": "peut"
+ },
+ {
+  "t": 21.9667,
+  "frame": 659,
+  "type": "word",
+  "label": "peut"
+ },
+ {
+  "t": 22.1333,
+  "frame": 664,
+  "type": "enter",
+  "label": "repartir"
+ },
+ {
+  "t": 22.1333,
+  "frame": 664,
+  "type": "word",
+  "label": "repartir"
+ },
+ {
+  "t": 22.1333,
+  "frame": 664,
+  "type": "enter",
+  "label": "#rise"
+ },
+ {
+  "t": 22.5667,
+  "frame": 677,
+  "type": "enter",
+  "label": "dans"
+ },
+ {
+  "t": 22.5667,
+  "frame": 677,
+  "type": "word",
+  "label": "dans"
+ },
+ {
+  "t": 22.7,
+  "frame": 681,
+  "type": "enter",
+  "label": "l'autre"
+ },
+ {
+  "t": 22.7,
+  "frame": 681,
+  "type": "word",
+  "label": "l'autre"
+ },
+ {
+  "t": 22.7333,
+  "frame": 682,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 22.7333,
+  "frame": 682,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 23,
+  "frame": 690,
+  "type": "enter",
+  "label": "sens."
+ },
+ {
+  "t": 23,
+  "frame": 690,
+  "type": "word",
+  "label": "sens."
+ },
+ {
+  "t": 23,
+  "frame": 690,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 23,
+  "frame": 690,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 23.6,
+  "frame": 708,
+  "type": "exit",
+  "label": "#t5a,#t5d,#t5b,#t5c"
+ },
+ {
+  "t": 23.6667,
+  "frame": 710,
+  "type": "show",
+  "label": ".cd,.cd,.cd,.cd,.cd,.cd,.cd,.cd,.cd"
+ },
+ {
+  "t": 23.7,
+  "frame": 711,
+  "type": "enter",
+  "label": "Ce"
+ },
+ {
+  "t": 23.7,
+  "frame": 711,
+  "type": "word",
+  "label": "Ce"
+ },
+ {
+  "t": 23.7667,
+  "frame": 713,
+  "type": "enter",
+  "label": "n'est"
+ },
+ {
+  "t": 23.7667,
+  "frame": 713,
+  "type": "word",
+  "label": "n'est"
+ },
+ {
+  "t": 23.9333,
+  "frame": 718,
+  "type": "enter",
+  "label": "pas"
+ },
+ {
+  "t": 23.9333,
+  "frame": 718,
+  "type": "word",
+  "label": "pas"
+ },
+ {
+  "t": 24.0333,
+  "frame": 721,
+  "type": "enter",
+  "label": "un"
+ },
+ {
+  "t": 24.0333,
+  "frame": 721,
+  "type": "word",
+  "label": "un"
+ },
+ {
+  "t": 24.3,
+  "frame": 729,
+  "type": "enter",
+  "label": "signal"
+ },
+ {
+  "t": 24.3,
+  "frame": 729,
+  "type": "word",
+  "label": "signal"
+ },
+ {
+  "t": 24.5667,
+  "frame": 737,
+  "type": "enter",
+  "label": "magique"
+ },
+ {
+  "t": 24.5667,
+  "frame": 737,
+  "type": "word",
+  "label": "magique"
+ },
+ {
+  "t": 24.5667,
+  "frame": 737,
+  "type": "enter",
+  "label": ":"
+ },
+ {
+  "t": 24.5667,
+  "frame": 737,
+  "type": "word",
+  "label": ":"
+ },
+ {
+  "t": 25.2667,
+  "frame": 758,
+  "type": "exit",
+  "label": "#t6a,#t6c"
+ },
+ {
+  "t": 25.3667,
+  "frame": 761,
+  "type": "enter",
+  "label": "regarde"
+ },
+ {
+  "t": 25.3667,
+  "frame": 761,
+  "type": "word",
+  "label": "regarde"
+ },
+ {
+  "t": 25.7667,
+  "frame": 773,
+  "type": "enter",
+  "label": "toujours"
+ },
+ {
+  "t": 25.7667,
+  "frame": 773,
+  "type": "word",
+  "label": "toujours"
+ },
+ {
+  "t": 25.7667,
+  "frame": 773,
+  "type": "enter",
+  "label": "#zone"
+ },
+ {
+  "t": 26.2,
+  "frame": 786,
+  "type": "enter",
+  "label": "le"
+ },
+ {
+  "t": 26.2,
+  "frame": 786,
+  "type": "word",
+  "label": "le"
+ },
+ {
+  "t": 26.5333,
+  "frame": 796,
+  "type": "enter",
+  "label": "contexte."
+ },
+ {
+  "t": 26.5333,
+  "frame": 796,
+  "type": "word",
+  "label": "contexte."
+ },
+ {
+  "t": 26.5333,
+  "frame": 796,
+  "type": "enter",
+  "label": "#zonet"
+ },
+ {
+  "t": 27.1667,
+  "frame": 815,
+  "type": "exit",
+  "label": "#t6b,#t6d"
+ },
+ {
+  "t": 27.1667,
+  "frame": 815,
+  "type": "exit",
+  "label": "#c5cam"
+ },
+ {
+  "t": 27.1667,
+  "frame": 815,
+  "type": "show",
+  "label": "#s7"
+ },
+ {
+  "t": 27.2,
+  "frame": 816,
+  "type": "show",
+  "label": "#carrier"
+ },
+ {
+  "t": 27.2,
+  "frame": 816,
+  "type": "enter",
+  "label": "Écoute"
+ },
+ {
+  "t": 27.2,
+  "frame": 816,
+  "type": "word",
+  "label": "Écoute"
+ },
+ {
+  "t": 27.5333,
+  "frame": 826,
+  "type": "enter",
+  "label": "le"
+ },
+ {
+  "t": 27.5333,
+  "frame": 826,
+  "type": "word",
+  "label": "le"
+ },
+ {
+  "t": 27.6333,
+  "frame": 829,
+  "type": "enter",
+  "label": "marché."
+ },
+ {
+  "t": 27.6333,
+  "frame": 829,
+  "type": "word",
+  "label": "marché."
+ },
+ {
+  "t": 28.1667,
+  "frame": 845,
+  "type": "enter",
+  "label": "#mark"
+ }
+]

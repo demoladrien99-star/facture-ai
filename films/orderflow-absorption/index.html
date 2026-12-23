@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Orderflow — L'absorption</title>
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+/* Same world as « Écoute le marché »: black, soft breathing light, thin Inter, one white candle.
+   Sellers = black blocks with a white outline + hatching. Buyers = solid white. */
+@font-face { font-family: "Inter"; font-weight: 300; src: url(./fonts/inter-latin-300-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-weight: 400; src: url(./fonts/inter-latin-400-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Inter"; font-weight: 500; src: url(./fonts/inter-latin-500-normal.woff2) format("woff2"); font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#main { position: absolute; inset: 0; overflow: hidden; background: #000; color: #fff; font-family: "Inter", sans-serif; font-weight: 300; }
+.scene { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.ctr { position: absolute; left: 60px; width: 840px; text-align: center; }      /* TikTok safe column, centre x 480 */
+.line { font-size: 76px; line-height: 1.2; letter-spacing: -.015em; white-space: nowrap; }
+.l2 { font-size: 60px; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.mw, .bl { filter: blur(var(--b, 0px)); }
+.glow { position: absolute; border-radius: 50%; pointer-events: none; }
+.small { font-size: 28px; font-weight: 400; color: #8a8a8a; }
+.sell { background: #000 repeating-linear-gradient(45deg, rgba(255,255,255,.9) 0 3px, transparent 3px 13px); border: 3px solid #fff; border-radius: 6px; }
+
+#carrier { position: absolute; left: -30px; top: -80px; width: 60px; height: 160px; z-index: 40; filter: blur(var(--b, 0px)); }
+#carrier i { position: absolute; left: 28px; top: 0; width: 4px; height: 160px; background: #fff; border-radius: 2px; }
+#carrier b { position: absolute; left: 10px; top: 34px; width: 40px; height: 92px; background: #fff; border-radius: 6px;
+  box-shadow: 0 0 26px 6px rgba(255,255,255,.55), 0 0 90px 30px rgba(255,255,255,.18); }
+
+/* ladder */
+.lr { position: absolute; left: 60px; width: 840px; height: 84px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.lp { position: absolute; left: 345px; width: 150px; top: 10px; height: 64px; line-height: 64px; text-align: center; font-size: 38px; font-weight: 400; color: #6f6f6f; border-radius: 10px; }
+.lvl .lp { color: #fff; border: 1.5px solid rgba(255,255,255,.6); background: rgba(255,255,255,.06); }
+.sbw { position: absolute; left: 0; top: 0; }
+.sb { width: 50px; height: 64px; }
+#wall { position: absolute; left: 565px; top: 962px; width: 320px; height: 64px; background: #fff; border-radius: 8px; color: #000; font-size: 30px; font-weight: 500;
+  line-height: 64px; text-align: center; transform-origin: 0% 50%; }
+.cnt { position: absolute; top: 1060px; font-size: 40px; font-weight: 400; white-space: nowrap; }
+
+/* footprint */
+#fpw { position: absolute; left: 90px; top: 640px; width: 780px; height: 690px; perspective: 1600px; }
+#fp { position: absolute; inset: 0; border-radius: 34px; background: rgba(255,255,255,.045); border: 1.5px solid rgba(255,255,255,.15);
+  box-shadow: 0 40px 120px rgba(0,0,0,.7); transform-origin: 50% 0%; }
+.row { position: absolute; left: 30px; width: 720px; height: 74px; }
+.row .px { position: absolute; left: 318px; width: 84px; top: 0; line-height: 74px; text-align: center; font-size: 22px; color: #777; font-weight: 400; }
+.row .bs { position: absolute; top: 14px; height: 46px; right: 410px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 6px; background: rgba(255,255,255,.04); transform-origin: 100% 50%; }
+.row .bb { position: absolute; top: 14px; height: 46px; left: 410px; background: #fff; border-radius: 6px; }
+.row .ns, .row .nb { position: absolute; top: 0; line-height: 74px; font-size: 38px; font-weight: 400; }
+.row .ns { color: #9a9a9a; text-align: right; } .row .nb { color: #fff; }
+.row.lv .bs { background: #000 repeating-linear-gradient(45deg, rgba(255,255,255,.85) 0 3px, transparent 3px 12px); border: 2.5px solid #fff; }
+.row.lv .ns { color: #fff; }
+#delta { position: absolute; left: 60px; width: 840px; top: 1370px; text-align: center; white-space: nowrap; }
+#delta .k { font-size: 52px; color: #8a8a8a; font-weight: 400; } #delta .v { font-size: 120px; font-weight: 500; letter-spacing: -.03em; }
+
+/* chart */
+.cd { position: absolute; width: 56px; }
+.cd i { position: absolute; left: 26px; width: 4px; background: rgba(255,255,255,.55); border-radius: 2px; }
+.cd b { position: absolute; left: 0; width: 56px; border-radius: 6px; }
+.up b { background: rgba(255,255,255,.85); }
+.dn b { background: rgba(255,255,255,.04); border: 2px solid rgba(255,255,255,.45); }
+.ctx i { background: rgba(255,255,255,.3); } .ctx.up b { background: rgba(255,255,255,.35); } .ctx.dn b { border-color: rgba(255,255,255,.25); }
+#rise b { background: #fff; box-shadow: 0 0 30px 6px rgba(255,255,255,.5); } #rise i { background: #fff; }
+
+#mark { font-size: 150px; font-weight: 500; letter-spacing: -.035em; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="main">
+  <div id="ground" class="scene">
+    <div id="lightA" class="glow" style="left:-700px;top:-900px;width:1900px;height:1900px;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.14) 45%,rgba(255,255,255,0));filter:blur(40px)"></div>
+    <div id="lightB" class="glow" style="left:-120px;top:560px;width:1200px;height:1200px;background:radial-gradient(closest-side,rgba(200,200,200,.2),rgba(200,200,200,.05) 50%,rgba(0,0,0,0));filter:blur(30px)"></div>
+    <div id="lightC" class="glow" style="left:380px;top:1250px;width:1100px;height:900px;background:radial-gradient(closest-side,rgba(255,255,255,.11),rgba(0,0,0,0));filter:blur(40px)"></div>
+  </div>
+
+  <!-- S1 hook -->
+  <div id="s1" class="scene">
+    <div id="t1a" class="ctr" style="top:520px;font-size:136px;font-weight:500;letter-spacing:-.035em;line-height:1.1">absorption</div>
+    <div id="t1b" class="ctr l2" style="top:700px">c'est quand le prix</div>
+    <div id="t1d" class="ctr l2" style="top:776px">devrait bouger…</div>
+    <div id="t1c" class="ctr l2" style="top:852px">et qu'il ne bouge pas.</div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path id="ghost" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="10 12" d="M640 1300 L700 1380 L740 1360 L800 1470 L840 1450 L880 1540"/>
+      <path id="walk1" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="3.5" stroke-linejoin="round"/>
+    </svg>
+    <div id="lvl1" class="abs" style="left:80px;top:1299px;width:800px;height:0;border-top:2.5px dashed rgba(255,255,255,.55)"></div>
+    <div id="lvl1t" class="abs small" style="left:80px;top:1312px">1.0845</div>
+  </div>
+
+  <!-- S2-S3 ladder -->
+  <div id="s2" class="scene">
+    <div id="t2a" class="ctr line" style="top:430px">Regarde.</div>
+    <div id="t2b" class="ctr l2" style="top:410px">Les vendeurs attaquent</div>
+    <div id="t2c" class="ctr l2" style="top:486px">au marché.</div>
+    <div id="t2d" class="ctr l2" style="top:410px">Ils frappent le même prix,</div>
+    <div id="t2e" class="ctr l2" style="top:486px">encore et encore.</div>
+    <div id="t3a" class="ctr l2" style="top:410px">En face, un acheteur passif</div>
+    <div id="t3b" class="ctr l2" style="top:486px">a placé des ordres limites.</div>
+    <div id="t3c" class="ctr line" style="top:440px">Il prend tout.</div>
+    <div id="ladcam" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+      <div id="lad" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+      <div id="flash" class="abs" style="left:60px;top:952px;width:840px;height:84px;background:#fff;border-radius:10px"></div>
+      <div id="wall">ordres limites</div>
+      <div id="blocks"></div>
+      <div id="cntL"></div>
+      <div id="cntR" class="cnt" style="left:565px;color:#fff">480 absorbés</div>
+    </div>
+  </div>
+
+  <!-- S4 footprint -->
+  <div id="s4" class="scene">
+    <div id="t4a" class="ctr l2" style="top:410px">Sur le footprint,</div>
+    <div id="t4e" class="ctr l2" style="top:486px">ça se voit :</div>
+    <div id="t4b" class="ctr l2" style="top:410px">énorme volume vendeur,</div>
+    <div id="t4c" class="ctr l2" style="top:486px">delta très négatif…</div>
+    <div id="t4d" class="ctr line" style="top:440px">mais le prix tient.</div>
+    <div id="fpw"><div id="fp"></div></div>
+    <div id="hold" class="abs" style="left:70px;top:1052px;width:820px;height:4px;background:#fff;border-radius:2px;box-shadow:0 0 18px 3px rgba(255,255,255,.6);transform-origin:50% 50%"></div>
+    <div id="delta"><span class="k">delta </span><span class="v">−385</span></div>
+  </div>
+
+  <!-- S5-S6 chart -->
+  <div id="s5" class="scene">
+    <div id="t5a" class="ctr l2" style="top:380px">Quand les vendeurs</div>
+    <div id="t5d" class="ctr l2" style="top:452px">s'épuisent,</div>
+    <div id="t5b" class="ctr l2" style="top:524px">le prix peut repartir</div>
+    <div id="t5c" class="ctr l2" style="top:596px">dans l'autre sens.</div>
+    <div id="t6a" class="ctr l2" style="top:410px">Ce n'est pas</div>
+    <div id="t6c" class="ctr l2" style="top:486px">un signal magique :</div>
+    <div id="t6b" class="ctr l2" style="top:410px">regarde toujours</div>
+    <div id="t6d" class="ctr l2" style="top:486px">le contexte.</div>
+    <div id="c5cam" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+      <div id="zone" class="abs" style="left:-600px;top:1118px;width:1500px;height:64px;background:rgba(255,255,255,.09);border-top:1.5px solid rgba(255,255,255,.25);border-bottom:1.5px solid rgba(255,255,255,.25)"></div>
+      <div id="zonet" class="abs" style="left:-330px;top:1196px;font-size:46px;font-weight:400;color:#bdbdbd;white-space:nowrap">zone déjà défendue</div>
+      <div id="lvl5" class="abs" style="left:-600px;top:1149px;width:1500px;height:0;border-top:2.5px dashed rgba(255,255,255,.5)"></div>
+      <div id="chart5"></div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div id="s7" class="scene">
+    <div id="mark" class="ctr" style="top:850px">orderflow</div>
+    <div id="t7" class="ctr line" style="top:960px">Écoute le marché.</div>
+  </div>
+
+  <div id="carrier"><i></i><b></b></div>
+</div>
+
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script>
+/* SEEK CONTRACT: every frame is a pure function of t. */
+const FPS = 30, DUR = 30.0, VO = 0.4;
+const M = window.__M = Motion.film({ fps: FPS, duration: DUR, width: 1080, height: 1920, clock: 'smooth' });
+const F = s => Math.round(s * FPS);
+const V = s => F(s + VO);
+const END = F(DUR);
+const $ = s => document.querySelector(s);
+const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; return e; };
+
+/* ---------- static ---------- */
+// S1: price falls toward the level, then goes flat on it
+{ let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; let d = 'M80 980', y = 980;
+  for (let x = 92; x <= 600; x += 12) { y = y + (1300 - y) * .09 + (r() - .5) * 34; d += ` L${x} ${Math.min(1300, y).toFixed(1)}`; }
+  for (let x = 612; x <= 760; x += 12) d += ` L${x} ${(1300 - r() * 7).toFixed(1)}`;
+  $('#walk1').setAttribute('d', d); }
+const WL1 = $('#walk1').getTotalLength(); $('#walk1').style.strokeDasharray = WL1;
+const GL = $('#ghost').getTotalLength(); $('#ghost').style.strokeDashoffset = 0;
+
+// ladder rows
+const LP = ['1.0848', '1.0847', '1.0846', '1.0845', '1.0844', '1.0843', '1.0842'];
+const lrows = LP.map((p, i) => { const r = el('div', 'lr bl' + (i === 3 ? ' lvl' : ''), `top:${700 + i * 84}px`); r.appendChild(el('div', 'lp', '', p)); $('#lad').appendChild(r); return r; });
+// seller blocks: they land one after the other against the level, stacking leftwards
+const HV = [5.76, 7.0, 7.44, 7.72, 8.08, 8.8];               // impacts on the voice (attaquent, frappent, même, prix, encore, encore)
+const HF = HV.map(t => V(t));
+const blocks = HF.map((h, i) => { const w = el('div', 'sbw'); w.appendChild(el('div', 'sb sell')); $('#blocks').appendChild(w); return w; });
+const BX = i => 395 - 56 * (i + 1) + 3, BY = 962;
+const cntL = HF.map((h, i) => { const c = el('div', 'cnt', `left:60px;width:335px;text-align:right;color:#bdbdbd`, `${(i + 1) * 80} vendus`); $('#cntL').appendChild(c); return c; });
+
+// footprint (illustrative): level 1.0845 = absorption row
+const PX = ['1.0849', '1.0848', '1.0847', '1.0846', '1.0845', '1.0844', '1.0843', '1.0842'];
+const SL = [14, 40, 62, 110, 480, 90, 30, 12], BY2 = [22, 55, 70, 96, 95, 120, 60, 25], K = .6, LV = 4;
+const rows = PX.map((p, i) => {
+  const r = el('div', 'row bl' + (i === LV ? ' lv' : ''), `top:${48 + i * 74}px`);
+  r.appendChild(el('div', 'bs', `width:${Math.max(8, SL[i] * K)}px`)); r.appendChild(el('div', 'bb', `width:${Math.max(8, BY2[i] * K)}px`));
+  r.appendChild(el('div', 'px', '', p));
+  r.appendChild(el('div', 'ns', `right:${420 + SL[i] * K}px`, SL[i])); r.appendChild(el('div', 'nb', `left:${420 + BY2[i] * K}px`, BY2[i]));
+  $('#fp').appendChild(r); return r; });
+
+// chart: falls into the level (y 1150), stalls on it, then turns up. Context candles sit off-screen left until the zoom-out.
+const cd = (cx, o, c, hi, lo, cls, id) => { const top = Math.min(o, c), h = Math.max(4, Math.abs(o - c));
+  const d = el('div', 'cd bl ' + (c < o ? 'up' : 'dn') + (cls ? ' ' + cls : ''), `left:${cx - 28}px;top:0;height:1920px`); if (id) d.id = id;
+  d.appendChild(el('i', '', `top:${hi}px;height:${lo - hi}px`)); d.appendChild(el('b', '', `top:${top}px;height:${h}px`)); $('#chart5').appendChild(d); return d; };
+const pre = [[120, 760, 840, 740, 862], [200, 840, 930, 818, 950], [280, 930, 1035, 905, 1055], [360, 1035, 1122, 1010, 1148], [440, 1122, 1134, 1098, 1150], [520, 1134, 1126, 1104, 1150]]
+  .map(c => cd(...c));
+const rise = cd(600, 1132, 900, 880, 1150, '', 'rise');
+const post = [[680, 905, 820, 798, 925], [760, 825, 720, 700, 840]].map(c => cd(...c));
+// context: two earlier tests of the same zone, far left
+const CTX = [[-560, 900, 980, 880, 1000], [-480, 980, 1080, 960, 1100], [-400, 1080, 1140, 1060, 1152], [-320, 1140, 1060, 1040, 1152], [-240, 1060, 960, 940, 1075],
+  [-160, 960, 1030, 940, 1050], [-80, 1030, 1130, 1010, 1150], [0, 1132, 1040, 1020, 1151], [60, 1040, 860, 840, 1055]];
+const ctx = CTX.map(c => cd(c[0], c[1], c[2], c[3], c[4], 'ctx'));
+
+/* ---------- helpers ---------- */
+function say(sel, times, white, o) {
+  const fr = times.map(t => V(t) - 1);
+  const on = M.words(sel, Object.assign({ at: fr[0], gaps: fr.slice(1).map((f, i) => f - fr[i]).concat([0]), mech: 'focus', frames: 10, dist: 14 }, o || {}));
+  document.querySelector(sel).querySelectorAll('.mw').forEach((s, i) => { s.style.color = (white || []).includes(i) ? '#fff' : '#7a7a7a'; });
+  return on;
+}
+const outBlur = (sel, at, o) => M.exit(sel, Object.assign({ at, frames: 9, to: { blur: 16, opacity: 0, y: -36 }, ease: 'accelExit' }, o));
+
+/* ---------- ground light ---------- */
+M.kf('#lightA', 'x', [[0, 0], [V(4.2), 200], [V(13.85), 620], [V(19.9), 300], [V(26.75), 420], [END, 380]], { ease: 'softInOut' });
+M.kf('#lightA', 'y', [[0, 0], [V(4.2), 180], [V(13.85), 520], [V(19.9), 260], [V(26.75), 880], [END, 860]], { ease: 'softInOut' });
+M.kf('#lightA', 'opacity', [[0, 1], [V(13.85), .7], [V(19.9), .9], [END, .8]], { ease: 'softInOut' });
+M.kf('#lightB', 'x', [[0, 0], [F(15), 160], [END, -60]], { ease: 'softInOut' });
+M.kf('#lightC', 'x', [[0, 0], [END, -380]], { ease: 'cruise' });
+
+/* ---------- carrier: drops onto the level in S1, crowns the mark in S7 ---------- */
+const LAND = V(3.84), S1E = V(4.2), C7 = V(26.75);
+M.kf('#carrier', 'x', [[0, 780], [C7, 780], [C7 + 1, 480], [END, 480]]);
+M.kf('#carrier', 'y', [[0, 640], [V(3.4), 640], [LAND, 1222, 'gentleIn'], [LAND + 3, 1212, 'softLand'], [LAND + 8, 1222, 'softLand'], [S1E, 1222], [S1E + 10, 1120, 'accelExit'],
+  [C7, 1120], [C7 + 1, 420], [C7 + 12, 740, 'softLand'], [END, 732, 'cruise']]);
+M.kf('#carrier', 'scale', [[0, 2], [V(3.4), 2], [LAND, 1, 'gentleIn'], [S1E, 1], [S1E + 10, .3, 'accelExit'], [C7, .3], [C7 + 1, 2.2], [C7 + 12, .72, 'softLand'], [END, .74, 'cruise']]);
+M.kf('#carrier', '--b', [[0, 8], [V(3.4), 8], [LAND, 0, 'gentleIn'], [S1E, 0], [S1E + 10, 14], [C7 + 1, 14], [C7 + 2, 10], [C7 + 12, 0, 'softLand']], { fmt: v => v + 'px' });
+M.show('#carrier', V(3.4), S1E + 10);
+M.show('#carrier', C7 + 1, END + 1);
+
+/* ===== S1 : Une absorption, c'est quand le prix devrait bouger… et qu'il ne bouge pas. ===== */
+M.show('#s1', 0, S1E + 10);
+M.enter('#t1a', { at: V(0.28) - 2, frames: 16, ease: 'softLand', from: { scale: 1.45, blur: 22, opacity: 0 }, fadeFrames: 10 });
+say('#t1b', [1.2, 1.4, 1.56, 1.68], [3]);
+say('#t1d', [1.92, 2.187], [1]);
+say('#t1c', [3.12, 3.253, 3.4, 3.52, 3.84], [3, 4]);
+M.kf('#walk1', 'strokeDashoffset', [[V(0.5), WL1], [V(3.5), 0]], { ease: 'cruise' });
+M.enter('#lvl1', { at: V(1.68) - 1, frames: 12, ease: 'softLand', from: { scaleX: .2, opacity: 0 }, fadeFrames: 8 });
+M.enter('#lvl1t', { at: V(1.68) + 4, frames: 10, from: { y: 16, opacity: 0 } });
+M.kf('#ghost', 'strokeDashoffset', [[V(2.187), GL + 22], [V(2.187) + 18, 0, 'softLand']]);   // where it "should" go
+M.show('#ghost', V(2.187), V(3.52));
+M.kf('#ghost', 'opacity', [[V(3.2), 1], [V(3.52), 0, 'cruise']]);
+M.kf('#lvl1', 'boxShadow', [[LAND - 1, '0 0 0 0 rgba(255,255,255,0)'], [LAND + 1, '0 0 30px 6px rgba(255,255,255,.7)'], [LAND + 14, '0 0 10px 1px rgba(255,255,255,.25)', 'softLand']]);
+outBlur(['#t1a', '#t1b', '#t1d', '#t1c', '#lvl1t'], S1E);
+M.exit(['#walk1', '#lvl1'], { at: S1E, frames: 10, to: { opacity: 0, y: -300 }, ease: 'accelExit' });
+
+/* ===== S2 : the ladder, sellers hit 1.0845 ===== */
+const S2S = S1E, S3E = V(13.85);
+M.show('#s2', S2S, S3E + 12);
+M.cascade(lrows, { at: S2S + 2, gaps: 2, fn: (e, f) => M.enter(e, { at: f, frames: 12, ease: 'softLand', from: { y: 60, blur: 12, opacity: 0 } }) });
+say('#t2a', [4.32]);
+outBlur('#t2a', V(5.2) - 4);
+say('#t2b', [5.2, 5.32, 5.76], [1, 2]);
+say('#t2c', [6.12, 6.24]);
+outBlur(['#t2b', '#t2c'], V(6.853) - 4);
+say('#t2d', [6.853, 7.0, 7.28, 7.44, 7.72], [1, 3, 4]);
+say('#t2e', [8.08, 8.64, 8.8], [0, 2]);
+outBlur(['#t2d', '#t2e'], V(9.76) - 4);
+blocks.forEach((b, i) => {
+  const h = HF[i], x = BX(i);
+  M.kf(b, 'x', [[h - 9, x - 560], [h, x, 'gentleIn'], [h + 3, x - 10, 'softLand'], [h + 8, x, 'softLand']]);
+  M.kf(b, 'y', [[h - 9, BY - 420], [h, BY, 'gentleIn']]);
+  M.kf(b, 'rotation', [[h - 9, -25], [h, 0, 'gentleIn']]);
+  M.show(b, h - 9, V(13.08) + i * 2 + 10);
+  M.show(cntL[i], h, i < 5 ? HF[i + 1] : V(13.08));
+});
+M.kf('#flash', 'opacity', [[0, 0], ...HF.flatMap(h => [[h - 1, 0], [h, .32], [h + 9, 0, 'softLand']]), [V(13.08) - 1, 0], [V(13.08) + 2, .22], [V(13.08) + 16, 0, 'softLand']]);
+M.show('#flash', HF[0] - 1, S3E);
+M.kf('#ladcam', 'y', [[0, 0], ...HF.flatMap(h => [[h, 0], [h + 2, 9, 'cruise'], [h + 7, 0, 'softLand']])]);
+
+/* ===== S3 : the passive buyer ===== */
+say('#t3a', [9.76, 10.04, 10.44, 10.56, 11.0], [3, 4]);
+say('#t3b', [11.32, 11.4, 11.76, 11.92, 12.32], [3, 4]);
+outBlur(['#t3a', '#t3b'], V(12.88) - 4);
+say('#t3c', [12.88, 13.08, 13.32], [1, 2]);
+M.enter('#wall', { at: V(10.56) - 1, frames: 14, ease: 'softLand', from: { scaleX: .12, blur: 12, opacity: 0 }, fadeFrames: 6 });
+M.kf('#wall', 'boxShadow', [[V(13.08) - 1, '0 0 0 0 rgba(255,255,255,0)'], [V(13.08) + 12, '0 0 60px 14px rgba(255,255,255,.55)', 'softLand'], [S3E, '0 0 30px 6px rgba(255,255,255,.3)', 'cruise']]);
+// "il prend tout": the stacked sell blocks are swallowed by the wall, nearest first
+M.cascade(blocks.map(b => b.firstChild), { at: V(13.08), gaps: 2, fn: (e, f, i) => M.exit(e, { at: f, frames: 9, ease: 'gentleIn', to: { x: 405 - BX(i) + 120, scale: .3, opacity: 0 }, hide: false }) });
+M.enter('#cntR', { at: V(13.32) - 1, frames: 12, ease: 'softLand', from: { x: -30, blur: 10, opacity: 0 } });
+outBlur(['#t3c', '#ladcam'], S3E);
+
+/* ===== S4 : footprint ===== */
+const S4S = S3E, S4E = V(19.9), LVR = rows[LV];
+M.show('#s4', S4S, S4E + 12);
+M.enter('#fp', { at: S4S, frames: 14, ease: 'softLand', from: { y: 600, blur: 10 }, smear: { axis: 'y', px: 40, frames: 3 } });
+M.kf('#fp', 'rotationX', [[S4S, 22], [S4S + 14, 10, 'softLand'], [S4E, 3, 'cruise']]);
+M.cascade(rows, { at: S4S + 6, gaps: 2, fn: (e, f) => M.enter(e, { at: f, frames: 12, ease: 'softLand', from: { y: 30, blur: 12, opacity: 0 } }) });
+say('#t4a', [13.92, 14.04, 14.16], [2]);
+say('#t4e', [14.8, 14.92, 15.0]);
+outBlur(['#t4a', '#t4e'], V(15.733) - 4);
+say('#t4b', [15.733, 16.16, 16.44], [0, 1, 2]);
+say('#t4c', [17.24, 17.52, 17.76], [0, 2]);
+outBlur(['#t4b', '#t4c'], V(18.72) - 4);
+say('#t4d', [18.72, 18.84, 18.96, 19.2], [2, 3]);
+// the absorption row: its sell bar is small until "énorme", then it fills out
+const LBS = LVR.querySelector('.bs');
+M.kf(LBS, 'scaleX', [[S4S, .12], [V(15.733) - 1, .12], [V(15.733) + 14, 1, 'softLand']]);
+M.show(LVR.querySelector('.ns'), V(15.733) + 6, S4E + 12);
+M.kf(LBS, 'boxShadow', [[V(15.733) + 8, '0 0 0 0 rgba(255,255,255,0)'], [V(15.733) + 18, '0 0 36px 8px rgba(255,255,255,.55)', 'softLand'], [S4E, '0 0 20px 3px rgba(255,255,255,.3)', 'cruise']]);
+M.enter('#delta', { at: V(17.24) - 1, frames: 14, ease: 'softLand', from: { scale: 1.4, blur: 16, opacity: 0 }, fadeFrames: 8 });
+M.enter('#hold', { at: V(19.2) - 1, frames: 12, ease: 'softLand', from: { scaleX: .15, opacity: 0 }, fadeFrames: 6 });
+M.exit(['#fpw', '#hold'], { at: S4E, frames: 12, to: { scale: .7, blur: 22, opacity: 0, y: -80 }, ease: 'accelExit' });
+outBlur(['#t4d', '#delta'], S4E);
+
+/* ===== S5 : exhaustion and the turn ===== */
+const S5S = S4E, S6S = V(23.25), S6E = C7;
+M.show('#s5', S5S, S6E + 12);
+M.enter('#lvl5', { at: S5S + 2, frames: 14, ease: 'softLand', from: { scaleX: .3, opacity: 0 }, fadeFrames: 8 });
+M.cascade(pre, { at: S5S + 4, gaps: 3, fn: (e, f) => M.enter(e, { at: f, frames: 12, ease: 'softLand', from: { y: -70, blur: 12, opacity: 0 } }) });
+say('#t5a', [19.96, 20.08, 20.213], [2]);
+say('#t5d', [20.48], [0]);
+say('#t5b', [21.307, 21.44, 21.6, 21.76], [3]);
+say('#t5c', [22.187, 22.32, 22.64], [1, 2]);
+// the stalled candles twitch on the level (sellers running out)
+M.kf(pre[4], 'y', [[V(20.48), 0], [V(20.48) + 3, 5, 'cruise'], [V(20.48) + 8, 0, 'softLand']]);
+M.kf(pre[5], 'y', [[V(20.9), 0], [V(20.9) + 3, 4, 'cruise'], [V(20.9) + 8, 0, 'softLand']]);
+rise.style.transformOrigin = '50% 1150px';
+M.enter(rise, { at: V(21.76) - 1, frames: 18, ease: 'softLand', from: { scaleY: .1 } });
+M.cascade(post, { at: V(22.32), gaps: 8, fn: (e, f) => M.enter(e, { at: f, frames: 12, ease: 'softLand', from: { y: 50, blur: 10, opacity: 0 } }) });
+outBlur(['#t5a', '#t5d', '#t5b', '#t5c'], S6S - 2);
+
+/* ===== S6 : context (zoom out) ===== */
+M.camera('#c5cam', [[S6S, { scale: 1 }], [S6S + 26, { scale: .56 }, 'softInOut'], [S6E, { scale: .52 }, 'cruise']], { origin: '480px 1150px' });
+M.show(ctx, S6S, S6E + 12);
+say('#t6a', [23.32, 23.4, 23.56]);
+say('#t6c', [23.68, 23.92, 24.2], [1, 2]);
+outBlur(['#t6a', '#t6c'], V(25.013) - 4);
+say('#t6b', [25.013, 25.4]);
+say('#t6d', [25.84, 26.16], [1]);
+M.enter('#zone', { at: V(25.4) - 1, frames: 14, ease: 'softLand', from: { scaleY: .2, opacity: 0 }, fadeFrames: 10 });
+M.enter('#zonet', { at: V(26.16) - 1, frames: 12, ease: 'softLand', from: { y: 20, blur: 10, opacity: 0 } });
+outBlur(['#t6b', '#t6d'], S6E);
+M.exit('#c5cam', { at: S6E, frames: 12, to: { blur: 22, opacity: 0, y: 120 }, ease: 'accelExit' });
+
+/* ===== S7 : Écoute le marché. ===== */
+const MARK = V(27.75);
+M.show('#s7', C7, END + 1);
+say('#t7', [26.827, 27.16, 27.28], [2]);
+M.kf('#t7', 'y', [[MARK - 4, 0], [MARK + 12, 190, 'softLand']]);
+M.enter('#mark', { at: MARK, frames: 16, ease: 'softLand', from: { scale: 1.35, blur: 18, opacity: 0 }, fadeFrames: 10 });
+M.kf('#mark', 'letterSpacing', [[MARK, -.035], [END, -.022]], { ease: 'cruise', fmt: v => v + 'em' });
+</script>
+</body>
+</html>
