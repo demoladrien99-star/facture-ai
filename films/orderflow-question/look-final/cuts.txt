@@ -1,0 +1,6 @@
+# cuts from events final.mp4.events.json (time s, frame, timecode, source)
+0.500	frame 15	0:00.50	event show '#carrier'
+2.500	frame 75	0:02.50	event show '#s2'
+4.567	frame 137	0:04.57	event show '#s3'
+7.233	frame 217	0:07.23	event show '#s4'
+9.433	frame 283	0:09.43	event show '#s5'

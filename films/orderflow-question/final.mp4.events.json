@@ -1,0 +1,650 @@
+[
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": "#s1"
+ },
+ {
+  "t": 0.5,
+  "frame": 15,
+  "type": "show",
+  "label": "#carrier"
+ },
+ {
+  "t": 0.5667,
+  "frame": 17,
+  "type": "enter",
+  "label": "Le"
+ },
+ {
+  "t": 0.5667,
+  "frame": 17,
+  "type": "word",
+  "label": "Le"
+ },
+ {
+  "t": 0.7,
+  "frame": 21,
+  "type": "enter",
+  "label": "marché"
+ },
+ {
+  "t": 0.7,
+  "frame": 21,
+  "type": "word",
+  "label": "marché"
+ },
+ {
+  "t": 1.0667,
+  "frame": 32,
+  "type": "enter",
+  "label": "bouge"
+ },
+ {
+  "t": 1.0667,
+  "frame": 32,
+  "type": "word",
+  "label": "bouge"
+ },
+ {
+  "t": 1.3667,
+  "frame": 41,
+  "type": "enter",
+  "label": "en"
+ },
+ {
+  "t": 1.3667,
+  "frame": 41,
+  "type": "word",
+  "label": "en"
+ },
+ {
+  "t": 1.5333,
+  "frame": 46,
+  "type": "enter",
+  "label": "permanence."
+ },
+ {
+  "t": 1.5333,
+  "frame": 46,
+  "type": "word",
+  "label": "permanence."
+ },
+ {
+  "t": 2.5,
+  "frame": 75,
+  "type": "show",
+  "label": "#s2"
+ },
+ {
+  "t": 2.5667,
+  "frame": 77,
+  "type": "exit",
+  "label": "#t1a,#t1b"
+ },
+ {
+  "t": 2.5667,
+  "frame": 77,
+  "type": "exit",
+  "label": "#walk"
+ },
+ {
+  "t": 2.5667,
+  "frame": 77,
+  "type": "enter",
+  "label": "Chaque"
+ },
+ {
+  "t": 2.5667,
+  "frame": 77,
+  "type": "word",
+  "label": "Chaque"
+ },
+ {
+  "t": 2.6333,
+  "frame": 79,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 2.6333,
+  "frame": 79,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 2.7,
+  "frame": 81,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 2.7,
+  "frame": 81,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 2.7667,
+  "frame": 83,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 2.7667,
+  "frame": 83,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 2.8333,
+  "frame": 85,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 2.8333,
+  "frame": 85,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 2.8667,
+  "frame": 86,
+  "type": "enter",
+  "label": "bougie"
+ },
+ {
+  "t": 2.8667,
+  "frame": 86,
+  "type": "word",
+  "label": "bougie"
+ },
+ {
+  "t": 2.9,
+  "frame": 87,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 2.9,
+  "frame": 87,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 2.9667,
+  "frame": 89,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 2.9667,
+  "frame": 89,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 3.0333,
+  "frame": 91,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 3.0333,
+  "frame": 91,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 3.1,
+  "frame": 93,
+  "type": "enter",
+  "label": ".cd"
+ },
+ {
+  "t": 3.1,
+  "frame": 93,
+  "type": "cascade",
+  "label": ".cd"
+ },
+ {
+  "t": 3.2333,
+  "frame": 97,
+  "type": "enter",
+  "label": "raconte"
+ },
+ {
+  "t": 3.2333,
+  "frame": 97,
+  "type": "word",
+  "label": "raconte"
+ },
+ {
+  "t": 3.6333,
+  "frame": 109,
+  "type": "enter",
+  "label": "une"
+ },
+ {
+  "t": 3.6333,
+  "frame": 109,
+  "type": "word",
+  "label": "une"
+ },
+ {
+  "t": 3.9667,
+  "frame": 119,
+  "type": "enter",
+  "label": "histoire."
+ },
+ {
+  "t": 3.9667,
+  "frame": 119,
+  "type": "word",
+  "label": "histoire."
+ },
+ {
+  "t": 4.5667,
+  "frame": 137,
+  "type": "exit",
+  "label": "#t2a,#t2b"
+ },
+ {
+  "t": 4.5667,
+  "frame": 137,
+  "type": "exit",
+  "label": ".cd,.cd,.cd,.cd,.cd,.cd,.cd,.cd"
+ },
+ {
+  "t": 4.5667,
+  "frame": 137,
+  "type": "show",
+  "label": "#s3"
+ },
+ {
+  "t": 4.6333,
+  "frame": 139,
+  "type": "enter",
+  "label": "#bar"
+ },
+ {
+  "t": 4.6667,
+  "frame": 140,
+  "type": "enter",
+  "label": "Mais"
+ },
+ {
+  "t": 4.6667,
+  "frame": 140,
+  "type": "word",
+  "label": "Mais"
+ },
+ {
+  "t": 4.9,
+  "frame": 147,
+  "type": "enter",
+  "label": "qui"
+ },
+ {
+  "t": 4.9,
+  "frame": 147,
+  "type": "word",
+  "label": "qui"
+ },
+ {
+  "t": 5.1,
+  "frame": 153,
+  "type": "enter",
+  "label": "achète"
+ },
+ {
+  "t": 5.1,
+  "frame": 153,
+  "type": "word",
+  "label": "achète"
+ },
+ {
+  "t": 5.2,
+  "frame": 156,
+  "type": "type",
+  "label": "start"
+ },
+ {
+  "t": 5.4333,
+  "frame": 163,
+  "type": "enter",
+  "label": "vraiment…"
+ },
+ {
+  "t": 5.4333,
+  "frame": 163,
+  "type": "word",
+  "label": "vraiment…"
+ },
+ {
+  "t": 6.1667,
+  "frame": 185,
+  "type": "enter",
+  "label": "et"
+ },
+ {
+  "t": 6.1667,
+  "frame": 185,
+  "type": "word",
+  "label": "et"
+ },
+ {
+  "t": 6.3333,
+  "frame": 190,
+  "type": "enter",
+  "label": "qui"
+ },
+ {
+  "t": 6.3333,
+  "frame": 190,
+  "type": "word",
+  "label": "qui"
+ },
+ {
+  "t": 6.5,
+  "frame": 195,
+  "type": "type",
+  "label": "end"
+ },
+ {
+  "t": 6.5667,
+  "frame": 197,
+  "type": "enter",
+  "label": "vend"
+ },
+ {
+  "t": 6.5667,
+  "frame": 197,
+  "type": "word",
+  "label": "vend"
+ },
+ {
+  "t": 6.5667,
+  "frame": 197,
+  "type": "enter",
+  "label": "?"
+ },
+ {
+  "t": 6.5667,
+  "frame": 197,
+  "type": "word",
+  "label": "?"
+ },
+ {
+  "t": 7.0333,
+  "frame": 211,
+  "type": "whip",
+  "label": "#s3cam"
+ },
+ {
+  "t": 7.2,
+  "frame": 216,
+  "type": "enter",
+  "label": "L'orderflow"
+ },
+ {
+  "t": 7.2,
+  "frame": 216,
+  "type": "word",
+  "label": "L'orderflow"
+ },
+ {
+  "t": 7.2333,
+  "frame": 217,
+  "type": "show",
+  "label": "#s4"
+ },
+ {
+  "t": 7.2333,
+  "frame": 217,
+  "type": "enter",
+  "label": "#fp"
+ },
+ {
+  "t": 7.4333,
+  "frame": 223,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 7.4333,
+  "frame": 223,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 7.5,
+  "frame": 225,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 7.5,
+  "frame": 225,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 7.5667,
+  "frame": 227,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 7.5667,
+  "frame": 227,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 7.6333,
+  "frame": 229,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 7.6333,
+  "frame": 229,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 7.7,
+  "frame": 231,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 7.7,
+  "frame": 231,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 7.7667,
+  "frame": 233,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 7.7667,
+  "frame": 233,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 7.8333,
+  "frame": 235,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 7.8333,
+  "frame": 235,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 7.8667,
+  "frame": 236,
+  "type": "enter",
+  "label": "te"
+ },
+ {
+  "t": 7.8667,
+  "frame": 236,
+  "type": "word",
+  "label": "te"
+ },
+ {
+  "t": 7.9,
+  "frame": 237,
+  "type": "enter",
+  "label": ".row"
+ },
+ {
+  "t": 7.9,
+  "frame": 237,
+  "type": "cascade",
+  "label": ".row"
+ },
+ {
+  "t": 8.0667,
+  "frame": 242,
+  "type": "enter",
+  "label": "montre"
+ },
+ {
+  "t": 8.0667,
+  "frame": 242,
+  "type": "word",
+  "label": "montre"
+ },
+ {
+  "t": 8.3333,
+  "frame": 250,
+  "type": "enter",
+  "label": "ce"
+ },
+ {
+  "t": 8.3333,
+  "frame": 250,
+  "type": "word",
+  "label": "ce"
+ },
+ {
+  "t": 8.4667,
+  "frame": 254,
+  "type": "enter",
+  "label": "qu'il"
+ },
+ {
+  "t": 8.4667,
+  "frame": 254,
+  "type": "word",
+  "label": "qu'il"
+ },
+ {
+  "t": 8.6,
+  "frame": 258,
+  "type": "enter",
+  "label": "y"
+ },
+ {
+  "t": 8.6,
+  "frame": 258,
+  "type": "word",
+  "label": "y"
+ },
+ {
+  "t": 8.6667,
+  "frame": 260,
+  "type": "enter",
+  "label": "a"
+ },
+ {
+  "t": 8.6667,
+  "frame": 260,
+  "type": "word",
+  "label": "a"
+ },
+ {
+  "t": 8.8333,
+  "frame": 265,
+  "type": "enter",
+  "label": "dedans."
+ },
+ {
+  "t": 8.8333,
+  "frame": 265,
+  "type": "word",
+  "label": "dedans."
+ },
+ {
+  "t": 9.4333,
+  "frame": 283,
+  "type": "exit",
+  "label": "#fpw"
+ },
+ {
+  "t": 9.4333,
+  "frame": 283,
+  "type": "exit",
+  "label": "#cap4"
+ },
+ {
+  "t": 9.4333,
+  "frame": 283,
+  "type": "show",
+  "label": "#s5"
+ },
+ {
+  "t": 9.4667,
+  "frame": 284,
+  "type": "enter",
+  "label": "Écoute"
+ },
+ {
+  "t": 9.4667,
+  "frame": 284,
+  "type": "word",
+  "label": "Écoute"
+ },
+ {
+  "t": 9.8667,
+  "frame": 296,
+  "type": "enter",
+  "label": "le"
+ },
+ {
+  "t": 9.8667,
+  "frame": 296,
+  "type": "word",
+  "label": "le"
+ },
+ {
+  "t": 10,
+  "frame": 300,
+  "type": "enter",
+  "label": "marché."
+ },
+ {
+  "t": 10,
+  "frame": 300,
+  "type": "word",
+  "label": "marché."
+ },
+ {
+  "t": 10.5,
+  "frame": 315,
+  "type": "enter",
+  "label": "#mark"
+ }
+]

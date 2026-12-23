@@ -4,3 +4,4 @@ out
 .DS_Store
 films/*/audio/*.wav
 films/*/audio/sfx/*.wav
+films/*/stills/
